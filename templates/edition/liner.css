@@ -309,6 +309,8 @@ body:has(.lightbox[open]) .dock { z-index: 40; transform: none; }
   .player .track-title { white-space: normal; }
   .section { grid-template-columns: minmax(0, 1fr); padding: 32px 0 44px; }
   .section-label p { max-width: none; }
+  /* Small enough that each liner-note sentence keeps to one line */
+  .notes-body p { font-size: clamp(15px, 4.3vw, 22px); }
   .samples { columns: 1; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
   .grid.process { grid-template-columns: 1fr; }
