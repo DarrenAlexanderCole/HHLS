@@ -22,7 +22,7 @@
     "waveform": "assets/waveform/peaks.json"
   },
   "cover": {
-    "src": "assets/artwork/cover.jpg",
+    "src": "assets/artwork/cover-bw.jpg",
     "alt": "Brooke Demo cover: two friends smiling by the river under a sky full of contrails, in black and white"
   },
   "closing": {
@@ -449,7 +449,7 @@
       },
       {
         "label": "Cover artwork",
-        "href": "assets/downloads/brooke-demo-cover.jpg",
+        "href": "assets/downloads/brooke-demo-cover-bw.jpg",
         "meta": "JPEG · 0.5 MB"
       }
     ]
