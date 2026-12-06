@@ -220,6 +220,7 @@
     "intro": "The records sampled for this mix.",
     "items": [
       {
+        "artist": "Little Simz",
         "images": [
           {
             "src": "assets/records/img_2413.jpg",
@@ -228,6 +229,7 @@
         ]
       },
       {
+        "artist": "Allison Russell",
         "images": [
           {
             "src": "assets/records/img_2414.jpg",
@@ -236,19 +238,16 @@
         ]
       },
       {
-        "title": "Workspace EP",
+        "artist": "Bob G",
         "images": [
           {
             "src": "assets/records/img_2415.jpg",
             "thumb": "assets/records/img_2415-thumb.jpg"
           }
-        ],
-        "artist": "Bob G",
-        "notes": "12\" white label, 33 RPM."
+        ]
       },
       {
         "artist": "Rare Earth",
-        "title": "In Concert",
         "images": [
           {
             "src": "assets/records/img_2416.jpg",
@@ -257,6 +256,7 @@
         ]
       },
       {
+        "artist": "Nashville Wives",
         "images": [
           {
             "src": "assets/records/img_2418.jpg",
@@ -265,7 +265,7 @@
         ]
       },
       {
-        "title": "Stranger Things",
+        "artist": "Stranger Things",
         "images": [
           {
             "src": "assets/records/img_2419.jpg",
@@ -275,7 +275,6 @@
       },
       {
         "artist": "Letta Mbulu",
-        "title": "Letta",
         "images": [
           {
             "src": "assets/records/img_2420.jpg",
@@ -285,7 +284,6 @@
       },
       {
         "artist": "Beyoncé",
-        "title": "Renaissance",
         "images": [
           {
             "src": "assets/records/img_2421.jpg",
@@ -298,6 +296,7 @@
         ]
       },
       {
+        "artist": "Easy Listening",
         "images": [
           {
             "src": "assets/records/img_2423.jpg",
@@ -307,7 +306,6 @@
       },
       {
         "artist": "Paul Fogarty",
-        "title": "Famous Forty Exercises",
         "images": [
           {
             "src": "assets/records/img_2424.jpg",
@@ -317,7 +315,6 @@
       },
       {
         "artist": "Lee Michaels",
-        "title": "Barrel",
         "images": [
           {
             "src": "assets/records/img_2425.jpg",
@@ -344,6 +341,7 @@
         ]
       },
       {
+        "artist": "Nubian Archives",
         "images": [
           {
             "src": "assets/records/img_2428.jpg",
@@ -352,6 +350,7 @@
         ]
       },
       {
+        "artist": "Lany",
         "images": [
           {
             "src": "assets/records/img_2429.jpg",
@@ -361,8 +360,6 @@
       },
       {
         "artist": "Pezzettino",
-        "title": "Lub Dub",
-        "notes": "Produced by LMNtlyst.",
         "images": [
           {
             "src": "assets/records/img_2430.jpg",
@@ -390,7 +387,6 @@
       },
       {
         "artist": "Isaiah Rashad",
-        "title": "The House Is Burning",
         "images": [
           {
             "src": "assets/records/img_2432.jpg",
@@ -400,7 +396,6 @@
       },
       {
         "artist": "Cage the Elephant",
-        "title": "Melophobia",
         "images": [
           {
             "src": "assets/records/cage.jpg",
