@@ -28,10 +28,6 @@
   "closing": {
     "images": [
       {
-        "src": "assets/artwork/cover-negative.jpg",
-        "alt": "Two friends, photographed in negative"
-      },
-      {
         "src": "assets/artwork/closing.jpg",
         "alt": "Collage: two friends on a footbridge, graffiti, brick and a tyre tread, in negative among clouds"
       }
