@@ -85,8 +85,13 @@ a { color: inherit; }
 main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 
 /* Closing image: full-bleed bookend before the colophon */
-.closing { margin: 72px 0 0; }
-.closing img { width: 100%; background: var(--paper-2); }
+.closing { margin: 72px 0 0; display: flex; align-items: flex-start; }
+.closing[hidden] { display: none; }
+.closing img { flex: 1 1 0; min-width: 0; width: 100%; height: auto; background: var(--paper-2); }
+@media (max-width: 820px) {
+  .closing { flex-direction: column; }
+  .closing img { flex: none !important; }
+}
 .closing:not([hidden]) + .colophon { margin-top: 0; border-top: 0; }
 
 /* Sleeve: cover + title + player */

@@ -22,12 +22,20 @@
     "waveform": "assets/waveform/peaks.json"
   },
   "cover": {
-    "src": "assets/artwork/cover.jpg",
-    "alt": "Brooke Demo cover: two friends, photographed in negative"
+    "src": "assets/artwork/cover.png",
+    "alt": "Brooke Demo cover: two friends by the river, drawn in black-and-white ink"
   },
   "closing": {
-    "src": "assets/artwork/closing.jpg",
-    "alt": "Collage: two friends on a footbridge, graffiti, brick and a tyre tread, in negative among clouds"
+    "images": [
+      {
+        "src": "assets/artwork/cover-negative.jpg",
+        "alt": "Two friends, photographed in negative"
+      },
+      {
+        "src": "assets/artwork/closing.jpg",
+        "alt": "Collage: two friends on a footbridge, graffiti, brick and a tyre tread, in negative among clouds"
+      }
+    ]
   },
   "sections": [
     "tracklist",
@@ -441,8 +449,8 @@
       },
       {
         "label": "Cover artwork",
-        "href": "assets/downloads/brooke-demo-cover.png",
-        "meta": "PNG · 2.5 MB"
+        "href": "assets/downloads/brooke-demo-cover-illustration.png",
+        "meta": "PNG · 0.5 MB"
       }
     ]
   }

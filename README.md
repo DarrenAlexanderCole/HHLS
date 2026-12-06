@@ -52,7 +52,7 @@ Each edition folder is self-contained: copy it anywhere that serves static files
 Everything on the page comes from `edition.json`. Every field is optional — leave one out and that line disappears.
 
 - **release** — title, artist, date, edition, catalog number, short intro.
-- **closing** — optional full-width image at the bottom of the page (`src`, `alt`).
+- **closing** — optional full-width image at the bottom of the page: `{"src", "alt"}`, or `{"images": [...]}` to place several side by side.
 - **theme** — `"mode": "light" | "dark" | "auto"` and an `"accent"` colour.
 - **sections** — which sections show, in what order:
   `["tracklist", "records", "process", "notes", "downloads"]`.
