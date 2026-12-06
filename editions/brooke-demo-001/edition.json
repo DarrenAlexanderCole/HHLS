@@ -23,7 +23,7 @@
   },
   "cover": {
     "src": "assets/artwork/cover.jpg",
-    "alt": "Brooke Demo cover: two friends smiling by the river under a sky full of contrails"
+    "alt": "Brooke Demo cover: two friends smiling by the river under a sky full of contrails, in black and white"
   },
   "closing": {
     "images": [
@@ -450,7 +450,7 @@
       {
         "label": "Cover artwork",
         "href": "assets/downloads/brooke-demo-cover.jpg",
-        "meta": "JPEG · 0.7 MB"
+        "meta": "JPEG · 0.5 MB"
       }
     ]
   }
