@@ -22,8 +22,8 @@
     "waveform": "assets/waveform/peaks.json"
   },
   "cover": {
-    "src": "assets/artwork/cover.png",
-    "alt": "Brooke Demo cover: two friends by the river, drawn in black-and-white ink"
+    "src": "assets/artwork/cover.jpg",
+    "alt": "Brooke Demo cover: two friends smiling by the river under a sky full of contrails"
   },
   "closing": {
     "images": [
@@ -49,7 +49,7 @@
       {
         "no": "01",
         "title": "Live From the Platte ATG X WWK8 (Brooke Demo 2026)",
-        "duration": "17:02",
+        "duration": "17:01",
         "src": "assets/audio/live-from-the-platte-brooke-demo-2026.mp3",
         "waveform": "assets/waveform/peaks.json"
       }
@@ -449,8 +449,8 @@
       },
       {
         "label": "Cover artwork",
-        "href": "assets/downloads/brooke-demo-cover-illustration.png",
-        "meta": "PNG · 0.5 MB"
+        "href": "assets/downloads/brooke-demo-cover.jpg",
+        "meta": "JPEG · 0.7 MB"
       }
     ]
   }
