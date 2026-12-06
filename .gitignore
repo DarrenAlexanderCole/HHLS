@@ -1,0 +1,6 @@
+.DS_Store
+# Untouched source media (HEIC, WAV stems) stays on the local drive
+originals/
+*.HEIC
+*.heic
+*.wav

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hill House Listening Sessions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper: #f2eee5; --ink: #1d1c1a; --muted: #7d776c; --rule: #cfc7b6; --accent: #a8874a; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #161513; --ink: #ece6da; --muted: #8d8679; --rule: #36332e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 "Inter Tight", Helvetica, Arial, sans-serif; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+    header { display: flex; justify-content: space-between; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+    .mark { font-weight: 600; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; }
+    .mono { font: 11.5px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    h1 { font: 400 clamp(44px, 8vw, 88px)/.95 "Instrument Serif", Georgia, serif; margin: 64px 0 48px; }
+    ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+    a { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--rule); color: inherit; text-decoration: none; align-items: baseline; }
+    a:hover .t { color: var(--accent); }
+    .t { font: 400 30px/1.15 "Instrument Serif", Georgia, serif; }
+    .a { display: block; color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><span class="mark">Hill House Records</span><span class="mono">HHLS</span></header>
+    <h1>Listening Sessions</h1>
+    <ul>
+      <li><a href="editions/brooke-demo-001/">
+        <span><span class="t">Brooke Demo</span><span class="a">ATG X WWK8</span></span>
+        <span class="mono">ATG X WWK8 : 120626</span>
+      </a></li>
+    </ul>
+  </div>
+</body>
+</html>

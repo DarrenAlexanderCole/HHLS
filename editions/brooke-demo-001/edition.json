@@ -1,0 +1,450 @@
+{
+  "label": {
+    "name": "Hill House Records",
+    "year": "2026"
+  },
+  "release": {
+    "title": "Brooke Demo",
+    "artist": "ATG X WWK8",
+    "date": "2026-12-06",
+    "dateDisplay": "December 6, 2026",
+    "edition": "Demo 001",
+    "catalog": "ATG X WWK8 : 120626",
+    "intro": "Always Live, Always Fresh, Always Real."
+  },
+  "theme": {
+    "mode": "light",
+    "accent": "#a8874a"
+  },
+  "audio": {
+    "src": "assets/audio/live-from-the-platte-brooke-demo-2026.mp3",
+    "title": "Live From the Platte ATG X WWK8 (Brooke Demo 2026)",
+    "waveform": "assets/waveform/peaks.json"
+  },
+  "cover": {
+    "src": "assets/artwork/cover.jpg",
+    "alt": "Brooke Demo cover: two friends, photographed in negative"
+  },
+  "sections": [
+    "tracklist",
+    "records",
+    "notes",
+    "downloads"
+  ],
+  "tracklist": {
+    "heading": "Tracklist",
+    "mix": [
+      {
+        "no": "01",
+        "title": "Live From the Platte ATG X WWK8 (Brooke Demo 2026)",
+        "duration": "17:02",
+        "src": "assets/audio/live-from-the-platte-brooke-demo-2026.mp3",
+        "waveform": "assets/waveform/peaks.json"
+      }
+    ],
+    "samplesHeading": "The Inspiration",
+    "samples": [
+      {
+        "title": "Adele",
+        "file": "Adele.wav",
+        "src": "assets/audio/samples/adele.mp3",
+        "waveform": "assets/waveform/samples/adele.json",
+        "duration": "0:41"
+      },
+      {
+        "title": "Allison Russell",
+        "file": "Allison rusdrl.wav",
+        "src": "assets/audio/samples/allison-rusdrl.mp3",
+        "waveform": "assets/waveform/samples/allison-rusdrl.json",
+        "duration": "1:08"
+      },
+      {
+        "title": "Bqueen",
+        "file": "Bqueen .wav",
+        "src": "assets/audio/samples/bqueen.mp3",
+        "waveform": "assets/waveform/samples/bqueen.json",
+        "duration": "0:52"
+      },
+      {
+        "title": "Buddy Miles",
+        "file": "Buddy Miles.mp3",
+        "src": "assets/audio/samples/buddy-miles.mp3",
+        "waveform": "assets/waveform/samples/buddy-miles.json",
+        "duration": "1:18"
+      },
+      {
+        "title": "Cage",
+        "file": "Cage.wav",
+        "src": "assets/audio/samples/cage.mp3",
+        "waveform": "assets/waveform/samples/cage.json",
+        "duration": "1:34"
+      },
+      {
+        "title": "Carmen Cavallaro",
+        "file": "Carmrn carvalll.wav",
+        "src": "assets/audio/samples/carmrn-carvalll.mp3",
+        "waveform": "assets/waveform/samples/carmrn-carvalll.json",
+        "duration": "0:33"
+      },
+      {
+        "title": "Down by the River",
+        "file": "Down by the river.wav",
+        "src": "assets/audio/samples/down-by-the-river.mp3",
+        "waveform": "assets/waveform/samples/down-by-the-river.json",
+        "duration": "2:12"
+      },
+      {
+        "title": "Easy Listening",
+        "file": "Easy listeinh.wav",
+        "src": "assets/audio/samples/easy-listeinh.mp3",
+        "waveform": "assets/waveform/samples/easy-listeinh.json",
+        "duration": "0:43"
+      },
+      {
+        "title": "Grace Jones",
+        "file": "Grace jones.wav",
+        "src": "assets/audio/samples/grace-jones.mp3",
+        "waveform": "assets/waveform/samples/grace-jones.json",
+        "duration": "1:19"
+      },
+      {
+        "title": "Lany",
+        "file": "Lany.wav",
+        "src": "assets/audio/samples/lany.mp3",
+        "waveform": "assets/waveform/samples/lany.json",
+        "duration": "2:49"
+      },
+      {
+        "title": "Lee Michaels",
+        "file": "Lee michale barens .wav",
+        "src": "assets/audio/samples/lee-michale-barens.mp3",
+        "waveform": "assets/waveform/samples/lee-michale-barens.json",
+        "duration": "0:41"
+      },
+      {
+        "title": "Letta",
+        "file": "Letta.wav",
+        "src": "assets/audio/samples/letta.mp3",
+        "waveform": "assets/waveform/samples/letta.json",
+        "duration": "0:50"
+      },
+      {
+        "title": "Little Simz",
+        "file": "Little ims.wav",
+        "src": "assets/audio/samples/little-ims.mp3",
+        "waveform": "assets/waveform/samples/little-ims.json",
+        "duration": "0:45"
+      },
+      {
+        "title": "The Magic Organ",
+        "file": "Magifnorgan.wav",
+        "src": "assets/audio/samples/magifnorgan.mp3",
+        "waveform": "assets/waveform/samples/magifnorgan.json",
+        "duration": "0:20"
+      },
+      {
+        "title": "Mystery",
+        "file": "mystery.wav",
+        "src": "assets/audio/samples/mystery.mp3",
+        "waveform": "assets/waveform/samples/mystery.json",
+        "duration": "0:21"
+      },
+      {
+        "title": "Nashville Wives",
+        "file": "Nashville wives.wav",
+        "src": "assets/audio/samples/nashville-wives.mp3",
+        "waveform": "assets/waveform/samples/nashville-wives.json",
+        "duration": "1:02"
+      },
+      {
+        "title": "Paul Fogarty",
+        "file": "Paul folahgr.wav",
+        "src": "assets/audio/samples/paul-folahgr.mp3",
+        "waveform": "assets/waveform/samples/paul-folahgr.json",
+        "duration": "1:55"
+      },
+      {
+        "title": "Rare Earth Live",
+        "file": "Rare earh live.wav",
+        "src": "assets/audio/samples/rare-earh-live.mp3",
+        "waveform": "assets/waveform/samples/rare-earh-live.json",
+        "duration": "1:04"
+      },
+      {
+        "title": "Robert Hood",
+        "file": "Roert hood.wav",
+        "src": "assets/audio/samples/roert-hood.mp3",
+        "waveform": "assets/waveform/samples/roert-hood.json",
+        "duration": "1:04"
+      },
+      {
+        "title": "Sudan Archives",
+        "file": "Sudan archirve.wav",
+        "src": "assets/audio/samples/sudan-archirve.mp3",
+        "waveform": "assets/waveform/samples/sudan-archirve.json",
+        "duration": "1:00"
+      },
+      {
+        "title": "Time After Time",
+        "file": "Tmebafter time .wav",
+        "src": "assets/audio/samples/tmebafter-time.mp3",
+        "waveform": "assets/waveform/samples/tmebafter-time.json",
+        "duration": "0:27"
+      },
+      {
+        "title": "Wait",
+        "file": "Wait.wav",
+        "src": "assets/audio/samples/wait.mp3",
+        "waveform": "assets/waveform/samples/wait.json",
+        "duration": "3:52"
+      },
+      {
+        "title": "Workspace EP",
+        "file": "Wrkspace ep.wav",
+        "src": "assets/audio/samples/wrkspace-ep.mp3",
+        "waveform": "assets/waveform/samples/wrkspace-ep.json",
+        "duration": "0:38"
+      },
+      {
+        "title": "Zeti",
+        "file": "Zeti .wav",
+        "src": "assets/audio/samples/zeti.mp3",
+        "waveform": "assets/waveform/samples/zeti.json",
+        "duration": "2:00"
+      }
+    ],
+    "samplesNote": "The samples behind the mix. Select any one to listen."
+  },
+  "records": {
+    "heading": "Source Material",
+    "intro": "The records sampled for this mix.",
+    "items": [
+      {
+        "images": [
+          {
+            "src": "assets/records/img_2413.jpg",
+            "thumb": "assets/records/img_2413-thumb.jpg"
+          }
+        ]
+      },
+      {
+        "images": [
+          {
+            "src": "assets/records/img_2414.jpg",
+            "thumb": "assets/records/img_2414-thumb.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Workspace EP",
+        "images": [
+          {
+            "src": "assets/records/img_2415.jpg",
+            "thumb": "assets/records/img_2415-thumb.jpg"
+          }
+        ],
+        "artist": "Bob G",
+        "notes": "12\" white label, 33 RPM."
+      },
+      {
+        "artist": "Rare Earth",
+        "title": "In Concert",
+        "images": [
+          {
+            "src": "assets/records/img_2416.jpg",
+            "thumb": "assets/records/img_2416-thumb.jpg"
+          }
+        ]
+      },
+      {
+        "images": [
+          {
+            "src": "assets/records/img_2418.jpg",
+            "thumb": "assets/records/img_2418-thumb.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Stranger Things",
+        "images": [
+          {
+            "src": "assets/records/img_2419.jpg",
+            "thumb": "assets/records/img_2419-thumb.jpg"
+          }
+        ]
+      },
+      {
+        "artist": "Letta Mbulu",
+        "title": "Letta",
+        "images": [
+          {
+            "src": "assets/records/img_2420.jpg",
+            "thumb": "assets/records/img_2420-thumb.jpg"
+          }
+        ]
+      },
+      {
+        "artist": "Beyoncé",
+        "title": "Renaissance",
+        "images": [
+          {
+            "src": "assets/records/img_2421.jpg",
+            "thumb": "assets/records/img_2421-thumb.jpg"
+          },
+          {
+            "src": "assets/records/img_2422.jpg",
+            "thumb": "assets/records/img_2422-thumb.jpg"
+          }
+        ]
+      },
+      {
+        "images": [
+          {
+            "src": "assets/records/img_2423.jpg",
+            "thumb": "assets/records/img_2423-thumb.jpg"
+          }
+        ]
+      },
+      {
+        "artist": "Paul Fogarty",
+        "title": "Famous Forty Exercises",
+        "images": [
+          {
+            "src": "assets/records/img_2424.jpg",
+            "thumb": "assets/records/img_2424-thumb.jpg"
+          }
+        ]
+      },
+      {
+        "artist": "Lee Michaels",
+        "title": "Barrel",
+        "images": [
+          {
+            "src": "assets/records/img_2425.jpg",
+            "thumb": "assets/records/img_2425-thumb.jpg"
+          }
+        ]
+      },
+      {
+        "artist": "Carmen Cavallaro",
+        "images": [
+          {
+            "src": "assets/records/img_2426.jpg",
+            "thumb": "assets/records/img_2426-thumb.jpg"
+          }
+        ]
+      },
+      {
+        "artist": "Grace Jones",
+        "images": [
+          {
+            "src": "assets/records/img_2427.jpg",
+            "thumb": "assets/records/img_2427-thumb.jpg"
+          }
+        ]
+      },
+      {
+        "images": [
+          {
+            "src": "assets/records/img_2428.jpg",
+            "thumb": "assets/records/img_2428-thumb.jpg"
+          }
+        ]
+      },
+      {
+        "images": [
+          {
+            "src": "assets/records/img_2429.jpg",
+            "thumb": "assets/records/img_2429-thumb.jpg"
+          }
+        ]
+      },
+      {
+        "artist": "Pezzettino",
+        "title": "Lub Dub",
+        "notes": "Produced by LMNtlyst.",
+        "images": [
+          {
+            "src": "assets/records/img_2430.jpg",
+            "thumb": "assets/records/img_2430-thumb.jpg"
+          }
+        ]
+      },
+      {
+        "artist": "Buddy Miles",
+        "images": [
+          {
+            "src": "assets/records/img_2431.jpg",
+            "thumb": "assets/records/img_2431-thumb.jpg"
+          }
+        ]
+      },
+      {
+        "artist": "Adele",
+        "images": [
+          {
+            "src": "assets/records/img_2417.jpg",
+            "thumb": "assets/records/img_2417-thumb.jpg"
+          }
+        ]
+      },
+      {
+        "artist": "Isaiah Rashad",
+        "title": "The House Is Burning",
+        "images": [
+          {
+            "src": "assets/records/img_2432.jpg",
+            "thumb": "assets/records/img_2432-thumb.jpg"
+          }
+        ]
+      },
+      {
+        "artist": "Cage the Elephant",
+        "title": "Melophobia",
+        "images": [
+          {
+            "src": "assets/records/cage.jpg",
+            "thumb": "assets/records/cage-thumb.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  "notes": {
+    "heading": "Liner Notes",
+    "paragraphs": [
+      "All samples recorded and mixed by ATG.",
+      "All mixes recorded live in Fremont, Nebraska.",
+      "Always Live, Always Fresh, Always Real."
+    ],
+    "credits": [
+      {
+        "role": "Recorded & mixed",
+        "name": "ATG"
+      },
+      {
+        "role": "Recorded live",
+        "name": "Fremont, Nebraska"
+      },
+      {
+        "role": "Label",
+        "name": "Hill House Records"
+      }
+    ]
+  },
+  "downloads": {
+    "heading": "Downloads",
+    "items": [
+      {
+        "label": "Original MP3",
+        "href": "assets/audio/live-from-the-platte-brooke-demo-2026.mp3",
+        "meta": "320 kbps · 39 MB"
+      },
+      {
+        "label": "Cover artwork",
+        "href": "assets/downloads/brooke-demo-cover.png",
+        "meta": "PNG · 2.5 MB"
+      }
+    ]
+  }
+}

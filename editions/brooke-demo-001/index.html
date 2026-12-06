@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hill House Listening Session</title>
+  <meta name="description" content="A listening edition from Hill House Records.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="liner.css">
+</head>
+<body>
+  <header class="masthead">
+    <span class="mark">Hill House Records</span>
+    <span class="mono" data-bind="catalog"></span>
+  </header>
+
+  <main>
+    <section class="sleeve" aria-labelledby="release-title">
+      <figure class="sleeve-cover">
+        <img data-bind-src="cover" alt="">
+      </figure>
+      <div class="sleeve-text">
+        <p class="mono eyebrow"><span data-bind="edition"></span><span class="sep">/</span><time data-bind="dateDisplay"></time></p>
+        <h1 id="release-title" data-bind="title"></h1>
+        <p class="artist" data-bind="artist"></p>
+        <p class="intro" data-bind="intro"></p>
+
+        <div class="player" id="player">
+          <div class="player-head">
+            <button class="play" type="button" aria-label="Play">
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>
+            </button>
+            <div class="player-meta">
+              <span class="mono track-label"></span>
+              <span class="track-title" data-bind="audioTitle"></span>
+              <span class="mono time"><span class="t-cur">0:00</span> <span class="muted">/ <span class="t-dur">--:--</span></span></span>
+            </div>
+          </div>
+          <div class="wave" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <canvas></canvas>
+            <span class="wave-hover mono" hidden></span>
+          </div>
+          <div class="player-foot">
+            <label class="volume">
+              <span class="mono">Vol</span>
+              <input type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">
+            </label>
+            <a class="mono download-mp3" download>Download MP3 ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="sections"></div>
+  </main>
+
+  <footer class="colophon">
+    <span class="mark" data-bind="labelLine"></span>
+    <span class="mono" data-bind="catalog"></span>
+  </footer>
+
+  <div class="dock" id="dock" aria-hidden="true">
+    <button class="play" type="button" aria-label="Play">
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>
+    </button>
+    <div class="dock-meta">
+      <span class="track-title" data-bind="audioTitle"></span>
+      <span class="mono time"><span class="t-cur">0:00</span> <span class="muted">/ <span class="t-dur">--:--</span></span></span>
+    </div>
+    <div class="dock-bar"><span></span></div>
+  </div>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photograph">
+    <button class="lb-close mono" type="button" aria-label="Close">Close ✕</button>
+    <button class="lb-nav lb-prev" type="button" aria-label="Previous">←</button>
+    <figure class="lb-figure">
+      <div class="lb-media"></div>
+      <figcaption class="lb-caption"></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" type="button" aria-label="Next">→</button>
+  </dialog>
+
+  <audio id="audio" preload="metadata"></audio>
+  <noscript><p class="noscript">This listening edition needs JavaScript to load its contents.</p></noscript>
+  <script src="liner.js"></script>
+</body>
+</html>
