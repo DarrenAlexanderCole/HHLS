@@ -163,7 +163,6 @@ h1 {
   padding: 44px 0 64px;
   border-top: 1px solid var(--rule);
 }
-.section-label .mono { color: var(--accent); display: block; margin-bottom: 8px; }
 .section-label h2 { font: 400 34px/1.05 var(--serif); margin: 0; }
 .section-label p { color: var(--muted); font-size: 14px; margin: 12px 0 0; max-width: 24ch; }
 
@@ -225,12 +224,12 @@ h1 {
 .tile .frame { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: var(--paper-2); }
 .grid.process .tile .frame { aspect-ratio: 4 / 5; }
 .tile img, .tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .3s; }
-.tile:hover img { transform: scale(1.03); }
+.tile.static { cursor: default; }
+.tile:not(.static):hover img { transform: scale(1.03); }
 .tile .cap { margin-top: 10px; font-size: 14px; line-height: 1.35; }
 .tile .cap b { font-weight: 500; display: block; }
 .tile .cap span { color: var(--muted); }
 .tile .idx { font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: .08em; display: block; margin-bottom: 3px; }
-.tile .count { font-family: var(--mono); font-size: 10.5px; color: var(--accent); margin-left: 6px; }
 
 /* Liner notes */
 .notes-body p { font: 400 clamp(22px, 2.4vw, 30px)/1.32 var(--serif); margin: 0 0 .7em; max-width: 46ch; }

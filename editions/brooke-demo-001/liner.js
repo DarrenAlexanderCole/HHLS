@@ -108,7 +108,6 @@
   function section(id, n, data, body) {
     return el("section", { class: "section", id, "aria-labelledby": id + "-h" },
       el("div", { class: "section-label" },
-        el("span", { class: "mono" }, pad2(n)),
         el("h2", { id: id + "-h" }, data.heading),
         data.intro ? el("p", {}, data.intro) : null),
       el("div", { class: "section-body" }, body));
@@ -163,23 +162,14 @@
 
   function records(rec, ed, n) {
     const items = rec.items || [];
-    const slides = [];
     const grid = el("div", { class: "grid" }, items.map((item, i) => {
       const imgs = item.images || [];
       if (!imgs.length) return null;
-      const start = slides.length;
-      imgs.forEach((img, j) => slides.push({
-        type: "image", src: img.src, alt: img.alt || recordName(item),
-        title: recordName(item) || "Untitled record",
-        meta: [item.label, item.year].filter(Boolean).join(" · "),
-        notes: [item.tracks, item.notes].filter(Boolean).join(" — "),
-        pos: `Record ${pad2(i + 1)}` + (imgs.length > 1 ? ` · ${j + 1}/${imgs.length}` : ""),
-      }));
-      return el("button", { class: "tile", type: "button", onclick: () => openLightbox(slides, start) },
+      return el("div", { class: "tile static" },
         el("div", { class: "frame" },
           el("img", { src: imgs[0].thumb || imgs[0].src, alt: imgs[0].alt || recordName(item) || `Record ${i + 1}`, loading: "lazy", decoding: "async" })),
         el("div", { class: "cap" },
-          el("span", { class: "idx" }, pad2(i + 1), imgs.length > 1 ? el("span", { class: "count" }, `+${imgs.length - 1}`) : null),
+          el("span", { class: "idx" }, pad2(i + 1)),
           item.artist ? el("b", {}, item.artist) : null,
           item.title ? el(item.artist ? "span" : "b", {}, item.title) : null,
           (item.label || item.year) ? el("span", {}, el("br"), [item.label, item.year].filter(Boolean).join(" · ")) : null));
