@@ -25,6 +25,10 @@
     "src": "assets/artwork/cover.jpg",
     "alt": "Brooke Demo cover: two friends, photographed in negative"
   },
+  "closing": {
+    "src": "assets/artwork/closing.jpg",
+    "alt": "Collage: two friends on a footbridge, graffiti, brick and a tyre tread, in negative among clouds"
+  },
   "sections": [
     "tracklist",
     "records",

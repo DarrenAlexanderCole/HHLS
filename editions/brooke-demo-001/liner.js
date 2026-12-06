@@ -74,6 +74,14 @@
     if (ed.cover?.src) { cover.src = ed.cover.src; cover.alt = ed.cover.alt || r.title || ""; }
     else cover.closest("figure").hidden = true;
 
+    // Optional full-width image that closes the page, echoing the cover
+    if (ed.closing?.src) {
+      const closing = $("[data-bind-src=closing]");
+      closing.src = ed.closing.src;
+      closing.alt = ed.closing.alt || "";
+      closing.closest("figure").hidden = false;
+    }
+
     buildPlaylist(ed);
     const builders = { tracklist, records, process, notes, downloads };
     const host = $("#sections");

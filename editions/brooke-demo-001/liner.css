@@ -84,6 +84,11 @@ a { color: inherit; }
 
 main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 
+/* Closing image: full-bleed bookend before the colophon */
+.closing { margin: 72px 0 0; }
+.closing img { width: 100%; background: var(--paper-2); }
+.closing:not([hidden]) + .colophon { margin-top: 0; border-top: 0; }
+
 /* Sleeve: cover + title + player */
 .sleeve {
   display: grid;
