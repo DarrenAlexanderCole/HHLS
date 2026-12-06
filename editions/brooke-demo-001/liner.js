@@ -169,7 +169,6 @@
         el("div", { class: "frame" },
           el("img", { src: imgs[0].thumb || imgs[0].src, alt: imgs[0].alt || recordName(item) || `Record ${i + 1}`, loading: "lazy", decoding: "async" })),
         el("div", { class: "cap" },
-          el("span", { class: "idx" }, pad2(i + 1)),
           item.artist ? el("b", {}, item.artist) : null,
           item.title ? el(item.artist ? "span" : "b", {}, item.title) : null,
           (item.label || item.year) ? el("span", {}, el("br"), [item.label, item.year].filter(Boolean).join(" · ")) : null));
