@@ -129,7 +129,7 @@
       playlist.push({ title: ed.audio.title, src: ed.audio.src, waveform: ed.audio.waveform, label: "Final mix" });
     }
     (t.samples || []).forEach((s, i) => {
-      if (s.src) playlist.push({ title: s.title, src: s.src, waveform: s.waveform, label: `Track ${pad2(mix.length + i + 1)}`, download: s.download === true, row: s });
+      if (s.src) playlist.push({ title: s.title, src: s.src, waveform: s.waveform, label: `Sample ${pad2(i + 1)}`, download: s.download === true, row: s });
     });
   }
 
@@ -155,7 +155,7 @@
       el("p", { class: "mono tracks-sub" }, t.samplesHeading || "Samples"),
       t.samplesNote ? el("p", { class: "tracks-note" }, t.samplesNote) : null,
       el("ol", { class: "tracks samples" },
-        t.samples.map((s, i) => trackRow(s, pad2((t.mix?.length || 0) + i + 1), "title"))),
+        t.samples.map((s, i) => trackRow(s, pad2(i + 1), "title"))),
     ] : [];
     return section("tracklist", n, t, [mix, ...samples]);
   }
