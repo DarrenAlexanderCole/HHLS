@@ -6,8 +6,6 @@
   "release": {
     "title": "ATG SP1",
     "artist": "ATG",
-    "date": "2026-12-15",
-    "dateDisplay": "December 15, 2026",
     "edition": "Sample Pack 001",
     "catalog": "ATG : SP1",
     "intro": "128 royalty-free samples, made on the MPC Live."
@@ -18,7 +16,8 @@
   },
   "cover": {
     "src": "assets/artwork/cover.jpg",
-    "alt": "ATG SP1 cover: a pale brick chimney and a power pole strung with wires against a clear blue sky"
+    "alt": "ATG SP1 cover: a pale brick chimney and a power pole strung with wires against a clear blue sky",
+    "size": "large"
   },
   "sections": [
     "tracklist",

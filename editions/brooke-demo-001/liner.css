@@ -330,3 +330,9 @@ body:has(.lightbox[open]) .dock { z-index: 40; transform: none; }
 .masthead a { text-decoration: none; }
 .masthead .all-sessions { color: var(--muted); display: inline !important; }
 .masthead a:hover { color: var(--accent); }
+
+/* Large cover: the picture takes most of the opening spread on wider screens
+   (phones already show it full width) */
+@media (min-width: 821px) {
+  .cover-large .sleeve { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); }
+}

@@ -72,6 +72,10 @@
     });
     const time = $("time[data-bind]");
     if (r.date) time.setAttribute("datetime", r.date);
+    // The slash between edition and date only shows when both are there
+    if (!binds.edition || !binds.dateDisplay) $(".eyebrow .sep").hidden = true;
+    // "cover": {"size": "large"} gives the cover more of the opening spread
+    if (ed.cover?.size === "large") document.body.classList.add("cover-large");
 
     const cover = $("[data-bind-src=cover]");
     if (ed.cover?.src) { cover.src = ed.cover.src; cover.alt = ed.cover.alt || r.title || ""; }
@@ -186,7 +190,7 @@
     const items = (p.items || []).filter((i) => i.src);
     const slides = items.map((it, i) => ({
       type: it.type || "image", src: it.src, poster: it.poster, alt: it.alt || it.caption || "",
-      notes: it.caption, pos: `Plate ${pad2(i + 1)}`,
+      notes: it.caption, pos: items.length > 1 ? `${i + 1} / ${items.length}` : "",
     }));
     const grid = el("div", { class: "grid process" }, items.map((it, i) =>
       el("button", { class: "tile", type: "button", onclick: () => openLightbox(slides, i) },
@@ -194,7 +198,6 @@
           ? el("video", { src: it.src, poster: it.poster, muted: true, playsinline: true, preload: "metadata" })
           : el("img", { src: it.thumb || it.src, alt: it.alt || it.caption || "", loading: "lazy", decoding: "async" })),
         el("div", { class: "cap" },
-          el("span", { class: "idx" }, `Plate ${pad2(i + 1)}`),
           it.caption ? el("span", {}, it.caption) : null))));
     return section("process", n, p, grid);
   }
@@ -464,7 +467,7 @@
       s.title ? el("div", { class: "t" }, s.title) : null,
       s.meta ? el("div", { class: "m" }, s.meta) : null,
       s.notes ? el("div", { class: "n" }, s.notes) : null,
-      el("div", { class: "pos" }, s.pos || `${lbIndex + 1} / ${lbSlides.length}`));
+      s.pos !== "" ? el("div", { class: "pos" }, s.pos || `${lbIndex + 1} / ${lbSlides.length}`) : null);
     $(".lb-prev", lb).hidden = lbSlides.length < 2;
     $(".lb-next", lb).hidden = lbSlides.length < 2;
     // Preload neighbours
