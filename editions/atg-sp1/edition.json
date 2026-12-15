@@ -23,7 +23,8 @@
   "sections": [
     "tracklist",
     "process",
-    "notes"
+    "notes",
+    "downloads"
   ],
   "tracklist": {
     "heading": "Samples",
@@ -963,6 +964,16 @@
       {
         "role": "Label",
         "name": "Hill House Records"
+      }
+    ]
+  },
+  "downloads": {
+    "heading": "Downloads",
+    "items": [
+      {
+        "label": "ATG SP1 — full sample pack",
+        "href": "https://drive.google.com/file/d/1GjTauVQFlV2bQv1GnFsd9EYA7lCkgbYw/view?usp=drive_link",
+        "meta": "Google Drive"
       }
     ]
   }

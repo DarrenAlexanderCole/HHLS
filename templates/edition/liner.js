@@ -219,10 +219,15 @@
 
   function downloads(d, ed, n) {
     if (!d.items?.length) return null;
-    const list = el("ul", { class: "downloads" }, d.items.map((it) =>
-      el("li", {}, el("a", { href: it.href, download: "" },
+    // Files on this site download directly; links elsewhere (e.g. Google Drive) open in a new tab
+    const list = el("ul", { class: "downloads" }, d.items.map((it) => {
+      const external = /^https?:/.test(it.href);
+      return el("li", {}, el("a", external
+          ? { href: it.href, target: "_blank", rel: "noopener" }
+          : { href: it.href, download: "" },
         el("span", { class: "dl-label" }, it.label),
-        el("span", { class: "mono" }, (it.meta ? it.meta + "  " : "") + "↓")))));
+        el("span", { class: "mono" }, (it.meta ? it.meta + "  " : "") + "↓")));
+    }));
     return section("downloads", n, d, list);
   }
 
