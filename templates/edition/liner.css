@@ -320,3 +320,13 @@ body:has(.lightbox[open]) .dock { z-index: 40; transform: none; }
   .volume { display: none; }
   .masthead .mono { display: none; }
 }
+
+/* A sample pack with no mix: the samples list opens the section */
+.section-body > .tracks-sub:first-child { margin-top: 0; }
+.credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.credits a:hover { color: var(--accent); }
+
+/* Way back to the list of every edition */
+.masthead a { text-decoration: none; }
+.masthead .all-sessions { color: var(--muted); display: inline !important; }
+.masthead a:hover { color: var(--accent); }

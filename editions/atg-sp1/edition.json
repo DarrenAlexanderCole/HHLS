@@ -1,0 +1,969 @@
+{
+  "label": {
+    "name": "Hill House Records",
+    "year": "2026"
+  },
+  "release": {
+    "title": "ATG SP1",
+    "artist": "ATG",
+    "date": "2026-12-15",
+    "dateDisplay": "December 15, 2026",
+    "edition": "Sample Pack 001",
+    "catalog": "ATG : SP1",
+    "intro": "128 royalty-free samples, made on the MPC Live."
+  },
+  "theme": {
+    "mode": "light",
+    "accent": "#a8874a"
+  },
+  "cover": {
+    "src": "assets/artwork/cover.jpg",
+    "alt": "ATG SP1 cover: a pale brick chimney and a power pole strung with wires against a clear blue sky"
+  },
+  "sections": [
+    "tracklist",
+    "process",
+    "notes"
+  ],
+  "tracklist": {
+    "heading": "Samples",
+    "mix": [],
+    "samplesHeading": "The Pack",
+    "samplesNote": "Tap any sample to play it. When one ends, the next one starts.",
+    "samples": [
+      {
+        "title": "ATG SP1 001",
+        "file": "ATG_SP1_001.wav",
+        "src": "assets/audio/samples/atg_sp1_001.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_001.json",
+        "duration": "0:13"
+      },
+      {
+        "title": "ATG SP1 002",
+        "file": "ATG_SP1_002.wav",
+        "src": "assets/audio/samples/atg_sp1_002.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_002.json",
+        "duration": "0:09"
+      },
+      {
+        "title": "ATG SP1 003",
+        "file": "ATG_SP1_003.wav",
+        "src": "assets/audio/samples/atg_sp1_003.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_003.json",
+        "duration": "0:14"
+      },
+      {
+        "title": "ATG SP1 004",
+        "file": "ATG_SP1_004.wav",
+        "src": "assets/audio/samples/atg_sp1_004.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_004.json",
+        "duration": "0:19"
+      },
+      {
+        "title": "ATG SP1 005",
+        "file": "ATG_SP1_005.wav",
+        "src": "assets/audio/samples/atg_sp1_005.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_005.json",
+        "duration": "0:49"
+      },
+      {
+        "title": "ATG SP1 006",
+        "file": "ATG_SP1_006.wav",
+        "src": "assets/audio/samples/atg_sp1_006.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_006.json",
+        "duration": "0:31"
+      },
+      {
+        "title": "ATG SP1 007",
+        "file": "ATG_SP1_007.wav",
+        "src": "assets/audio/samples/atg_sp1_007.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_007.json",
+        "duration": "0:07"
+      },
+      {
+        "title": "ATG SP1 008",
+        "file": "ATG_SP1_008.wav",
+        "src": "assets/audio/samples/atg_sp1_008.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_008.json",
+        "duration": "0:19"
+      },
+      {
+        "title": "ATG SP1 009",
+        "file": "ATG_SP1_009.wav",
+        "src": "assets/audio/samples/atg_sp1_009.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_009.json",
+        "duration": "0:11"
+      },
+      {
+        "title": "ATG SP1 010",
+        "file": "ATG_SP1_010.wav",
+        "src": "assets/audio/samples/atg_sp1_010.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_010.json",
+        "duration": "0:32"
+      },
+      {
+        "title": "ATG SP1 011",
+        "file": "ATG_SP1_011.wav",
+        "src": "assets/audio/samples/atg_sp1_011.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_011.json",
+        "duration": "0:51"
+      },
+      {
+        "title": "ATG SP1 012",
+        "file": "ATG_SP1_012.wav",
+        "src": "assets/audio/samples/atg_sp1_012.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_012.json",
+        "duration": "0:18"
+      },
+      {
+        "title": "ATG SP1 013",
+        "file": "ATG_SP1_013.wav",
+        "src": "assets/audio/samples/atg_sp1_013.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_013.json",
+        "duration": "0:18"
+      },
+      {
+        "title": "ATG SP1 014",
+        "file": "ATG_SP1_014.wav",
+        "src": "assets/audio/samples/atg_sp1_014.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_014.json",
+        "duration": "0:14"
+      },
+      {
+        "title": "ATG SP1 015",
+        "file": "ATG_SP1_015.wav",
+        "src": "assets/audio/samples/atg_sp1_015.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_015.json",
+        "duration": "0:10"
+      },
+      {
+        "title": "ATG SP1 016",
+        "file": "ATG_SP1_016.wav",
+        "src": "assets/audio/samples/atg_sp1_016.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_016.json",
+        "duration": "0:16"
+      },
+      {
+        "title": "ATG SP1 017",
+        "file": "ATG_SP1_017.wav",
+        "src": "assets/audio/samples/atg_sp1_017.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_017.json",
+        "duration": "0:07"
+      },
+      {
+        "title": "ATG SP1 018",
+        "file": "ATG_SP1_018.wav",
+        "src": "assets/audio/samples/atg_sp1_018.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_018.json",
+        "duration": "0:13"
+      },
+      {
+        "title": "ATG SP1 019",
+        "file": "ATG_SP1_019.wav",
+        "src": "assets/audio/samples/atg_sp1_019.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_019.json",
+        "duration": "0:10"
+      },
+      {
+        "title": "ATG SP1 020",
+        "file": "ATG_SP1_020.wav",
+        "src": "assets/audio/samples/atg_sp1_020.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_020.json",
+        "duration": "0:23"
+      },
+      {
+        "title": "ATG SP1 021",
+        "file": "ATG_SP1_021.wav",
+        "src": "assets/audio/samples/atg_sp1_021.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_021.json",
+        "duration": "0:21"
+      },
+      {
+        "title": "ATG SP1 022",
+        "file": "ATG_SP1_022.wav",
+        "src": "assets/audio/samples/atg_sp1_022.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_022.json",
+        "duration": "0:17"
+      },
+      {
+        "title": "ATG SP1 023",
+        "file": "ATG_SP1_023.wav",
+        "src": "assets/audio/samples/atg_sp1_023.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_023.json",
+        "duration": "0:20"
+      },
+      {
+        "title": "ATG SP1 024",
+        "file": "ATG_SP1_024.wav",
+        "src": "assets/audio/samples/atg_sp1_024.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_024.json",
+        "duration": "0:20"
+      },
+      {
+        "title": "ATG SP1 025",
+        "file": "ATG_SP1_025.wav",
+        "src": "assets/audio/samples/atg_sp1_025.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_025.json",
+        "duration": "0:13"
+      },
+      {
+        "title": "ATG SP1 026",
+        "file": "ATG_SP1_026.wav",
+        "src": "assets/audio/samples/atg_sp1_026.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_026.json",
+        "duration": "0:08"
+      },
+      {
+        "title": "ATG SP1 027",
+        "file": "ATG_SP1_027.wav",
+        "src": "assets/audio/samples/atg_sp1_027.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_027.json",
+        "duration": "0:16"
+      },
+      {
+        "title": "ATG SP1 028",
+        "file": "ATG_SP1_028.wav",
+        "src": "assets/audio/samples/atg_sp1_028.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_028.json",
+        "duration": "0:16"
+      },
+      {
+        "title": "ATG SP1 029",
+        "file": "ATG_SP1_029.wav",
+        "src": "assets/audio/samples/atg_sp1_029.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_029.json",
+        "duration": "0:24"
+      },
+      {
+        "title": "ATG SP1 030",
+        "file": "ATG_SP1_030.wav",
+        "src": "assets/audio/samples/atg_sp1_030.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_030.json",
+        "duration": "0:18"
+      },
+      {
+        "title": "ATG SP1 031",
+        "file": "ATG_SP1_031.wav",
+        "src": "assets/audio/samples/atg_sp1_031.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_031.json",
+        "duration": "0:20"
+      },
+      {
+        "title": "ATG SP1 032",
+        "file": "ATG_SP1_032.wav",
+        "src": "assets/audio/samples/atg_sp1_032.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_032.json",
+        "duration": "0:08"
+      },
+      {
+        "title": "ATG SP1 033",
+        "file": "ATG_SP1_033.wav",
+        "src": "assets/audio/samples/atg_sp1_033.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_033.json",
+        "duration": "0:04"
+      },
+      {
+        "title": "ATG SP1 034",
+        "file": "ATG_SP1_034.wav",
+        "src": "assets/audio/samples/atg_sp1_034.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_034.json",
+        "duration": "0:13"
+      },
+      {
+        "title": "ATG SP1 035",
+        "file": "ATG_SP1_035.wav",
+        "src": "assets/audio/samples/atg_sp1_035.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_035.json",
+        "duration": "0:14"
+      },
+      {
+        "title": "ATG SP1 036",
+        "file": "ATG_SP1_036.wav",
+        "src": "assets/audio/samples/atg_sp1_036.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_036.json",
+        "duration": "0:22"
+      },
+      {
+        "title": "ATG SP1 037",
+        "file": "ATG_SP1_037.wav",
+        "src": "assets/audio/samples/atg_sp1_037.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_037.json",
+        "duration": "0:25"
+      },
+      {
+        "title": "ATG SP1 038",
+        "file": "ATG_SP1_038.wav",
+        "src": "assets/audio/samples/atg_sp1_038.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_038.json",
+        "duration": "1:27"
+      },
+      {
+        "title": "ATG SP1 039",
+        "file": "ATG_SP1_039.wav",
+        "src": "assets/audio/samples/atg_sp1_039.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_039.json",
+        "duration": "0:24"
+      },
+      {
+        "title": "ATG SP1 040",
+        "file": "ATG_SP1_040.wav",
+        "src": "assets/audio/samples/atg_sp1_040.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_040.json",
+        "duration": "0:18"
+      },
+      {
+        "title": "ATG SP1 041",
+        "file": "ATG_SP1_041.wav",
+        "src": "assets/audio/samples/atg_sp1_041.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_041.json",
+        "duration": "0:21"
+      },
+      {
+        "title": "ATG SP1 042",
+        "file": "ATG_SP1_042.wav",
+        "src": "assets/audio/samples/atg_sp1_042.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_042.json",
+        "duration": "0:24"
+      },
+      {
+        "title": "ATG SP1 043",
+        "file": "ATG_SP1_043.wav",
+        "src": "assets/audio/samples/atg_sp1_043.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_043.json",
+        "duration": "0:09"
+      },
+      {
+        "title": "ATG SP1 044",
+        "file": "ATG_SP1_044.wav",
+        "src": "assets/audio/samples/atg_sp1_044.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_044.json",
+        "duration": "0:15"
+      },
+      {
+        "title": "ATG SP1 045",
+        "file": "ATG_SP1_045.wav",
+        "src": "assets/audio/samples/atg_sp1_045.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_045.json",
+        "duration": "0:07"
+      },
+      {
+        "title": "ATG SP1 046",
+        "file": "ATG_SP1_046.wav",
+        "src": "assets/audio/samples/atg_sp1_046.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_046.json",
+        "duration": "0:24"
+      },
+      {
+        "title": "ATG SP1 047",
+        "file": "ATG_SP1_047.wav",
+        "src": "assets/audio/samples/atg_sp1_047.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_047.json",
+        "duration": "0:24"
+      },
+      {
+        "title": "ATG SP1 048",
+        "file": "ATG_SP1_048.wav",
+        "src": "assets/audio/samples/atg_sp1_048.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_048.json",
+        "duration": "0:34"
+      },
+      {
+        "title": "ATG SP1 049",
+        "file": "ATG_SP1_049.wav",
+        "src": "assets/audio/samples/atg_sp1_049.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_049.json",
+        "duration": "0:27"
+      },
+      {
+        "title": "ATG SP1 050",
+        "file": "ATG_SP1_050.wav",
+        "src": "assets/audio/samples/atg_sp1_050.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_050.json",
+        "duration": "0:30"
+      },
+      {
+        "title": "ATG SP1 051",
+        "file": "ATG_SP1_051.wav",
+        "src": "assets/audio/samples/atg_sp1_051.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_051.json",
+        "duration": "0:24"
+      },
+      {
+        "title": "ATG SP1 052",
+        "file": "ATG_SP1_052.wav",
+        "src": "assets/audio/samples/atg_sp1_052.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_052.json",
+        "duration": "0:34"
+      },
+      {
+        "title": "ATG SP1 053",
+        "file": "ATG_SP1_053.wav",
+        "src": "assets/audio/samples/atg_sp1_053.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_053.json",
+        "duration": "0:40"
+      },
+      {
+        "title": "ATG SP1 054",
+        "file": "ATG_SP1_054.wav",
+        "src": "assets/audio/samples/atg_sp1_054.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_054.json",
+        "duration": "0:42"
+      },
+      {
+        "title": "ATG SP1 055",
+        "file": "ATG_SP1_055.wav",
+        "src": "assets/audio/samples/atg_sp1_055.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_055.json",
+        "duration": "0:21"
+      },
+      {
+        "title": "ATG SP1 056",
+        "file": "ATG_SP1_056.wav",
+        "src": "assets/audio/samples/atg_sp1_056.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_056.json",
+        "duration": "0:42"
+      },
+      {
+        "title": "ATG SP1 057",
+        "file": "ATG_SP1_057.wav",
+        "src": "assets/audio/samples/atg_sp1_057.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_057.json",
+        "duration": "0:25"
+      },
+      {
+        "title": "ATG SP1 058",
+        "file": "ATG_SP1_058.wav",
+        "src": "assets/audio/samples/atg_sp1_058.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_058.json",
+        "duration": "0:22"
+      },
+      {
+        "title": "ATG SP1 059",
+        "file": "ATG_SP1_059.wav",
+        "src": "assets/audio/samples/atg_sp1_059.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_059.json",
+        "duration": "0:18"
+      },
+      {
+        "title": "ATG SP1 060",
+        "file": "ATG_SP1_060.wav",
+        "src": "assets/audio/samples/atg_sp1_060.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_060.json",
+        "duration": "0:24"
+      },
+      {
+        "title": "ATG SP1 061",
+        "file": "ATG_SP1_061.wav",
+        "src": "assets/audio/samples/atg_sp1_061.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_061.json",
+        "duration": "0:15"
+      },
+      {
+        "title": "ATG SP1 062",
+        "file": "ATG_SP1_062.wav",
+        "src": "assets/audio/samples/atg_sp1_062.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_062.json",
+        "duration": "0:15"
+      },
+      {
+        "title": "ATG SP1 063",
+        "file": "ATG_SP1_063.wav",
+        "src": "assets/audio/samples/atg_sp1_063.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_063.json",
+        "duration": "0:18"
+      },
+      {
+        "title": "ATG SP1 064",
+        "file": "ATG_SP1_064.wav",
+        "src": "assets/audio/samples/atg_sp1_064.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_064.json",
+        "duration": "0:21"
+      },
+      {
+        "title": "ATG SP1 065",
+        "file": "ATG_SP1_065.wav",
+        "src": "assets/audio/samples/atg_sp1_065.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_065.json",
+        "duration": "0:31"
+      },
+      {
+        "title": "ATG SP1 066",
+        "file": "ATG_SP1_066.wav",
+        "src": "assets/audio/samples/atg_sp1_066.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_066.json",
+        "duration": "0:47"
+      },
+      {
+        "title": "ATG SP1 067",
+        "file": "ATG_SP1_067.wav",
+        "src": "assets/audio/samples/atg_sp1_067.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_067.json",
+        "duration": "0:30"
+      },
+      {
+        "title": "ATG SP1 068",
+        "file": "ATG_SP1_068.wav",
+        "src": "assets/audio/samples/atg_sp1_068.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_068.json",
+        "duration": "0:20"
+      },
+      {
+        "title": "ATG SP1 069",
+        "file": "ATG_SP1_069.wav",
+        "src": "assets/audio/samples/atg_sp1_069.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_069.json",
+        "duration": "0:36"
+      },
+      {
+        "title": "ATG SP1 070",
+        "file": "ATG_SP1_070.wav",
+        "src": "assets/audio/samples/atg_sp1_070.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_070.json",
+        "duration": "0:29"
+      },
+      {
+        "title": "ATG SP1 071",
+        "file": "ATG_SP1_071.wav",
+        "src": "assets/audio/samples/atg_sp1_071.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_071.json",
+        "duration": "0:20"
+      },
+      {
+        "title": "ATG SP1 072",
+        "file": "ATG_SP1_072.wav",
+        "src": "assets/audio/samples/atg_sp1_072.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_072.json",
+        "duration": "0:18"
+      },
+      {
+        "title": "ATG SP1 073",
+        "file": "ATG_SP1_073.wav",
+        "src": "assets/audio/samples/atg_sp1_073.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_073.json",
+        "duration": "0:17"
+      },
+      {
+        "title": "ATG SP1 074",
+        "file": "ATG_SP1_074.wav",
+        "src": "assets/audio/samples/atg_sp1_074.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_074.json",
+        "duration": "0:03"
+      },
+      {
+        "title": "ATG SP1 075",
+        "file": "ATG_SP1_075.wav",
+        "src": "assets/audio/samples/atg_sp1_075.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_075.json",
+        "duration": "0:18"
+      },
+      {
+        "title": "ATG SP1 076",
+        "file": "ATG_SP1_076.wav",
+        "src": "assets/audio/samples/atg_sp1_076.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_076.json",
+        "duration": "0:18"
+      },
+      {
+        "title": "ATG SP1 077",
+        "file": "ATG_SP1_077.wav",
+        "src": "assets/audio/samples/atg_sp1_077.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_077.json",
+        "duration": "0:09"
+      },
+      {
+        "title": "ATG SP1 078",
+        "file": "ATG_SP1_078.wav",
+        "src": "assets/audio/samples/atg_sp1_078.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_078.json",
+        "duration": "0:20"
+      },
+      {
+        "title": "ATG SP1 079",
+        "file": "ATG_SP1_079.wav",
+        "src": "assets/audio/samples/atg_sp1_079.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_079.json",
+        "duration": "0:06"
+      },
+      {
+        "title": "ATG SP1 080",
+        "file": "ATG_SP1_080.wav",
+        "src": "assets/audio/samples/atg_sp1_080.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_080.json",
+        "duration": "0:23"
+      },
+      {
+        "title": "ATG SP1 081",
+        "file": "ATG_SP1_081.wav",
+        "src": "assets/audio/samples/atg_sp1_081.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_081.json",
+        "duration": "0:08"
+      },
+      {
+        "title": "ATG SP1 082",
+        "file": "ATG_SP1_082.wav",
+        "src": "assets/audio/samples/atg_sp1_082.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_082.json",
+        "duration": "0:09"
+      },
+      {
+        "title": "ATG SP1 083",
+        "file": "ATG_SP1_083.wav",
+        "src": "assets/audio/samples/atg_sp1_083.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_083.json",
+        "duration": "0:24"
+      },
+      {
+        "title": "ATG SP1 084",
+        "file": "ATG_SP1_084.wav",
+        "src": "assets/audio/samples/atg_sp1_084.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_084.json",
+        "duration": "0:23"
+      },
+      {
+        "title": "ATG SP1 085",
+        "file": "ATG_SP1_085.wav",
+        "src": "assets/audio/samples/atg_sp1_085.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_085.json",
+        "duration": "0:10"
+      },
+      {
+        "title": "ATG SP1 086",
+        "file": "ATG_SP1_086.wav",
+        "src": "assets/audio/samples/atg_sp1_086.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_086.json",
+        "duration": "0:15"
+      },
+      {
+        "title": "ATG SP1 087",
+        "file": "ATG_SP1_087.wav",
+        "src": "assets/audio/samples/atg_sp1_087.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_087.json",
+        "duration": "0:10"
+      },
+      {
+        "title": "ATG SP1 088",
+        "file": "ATG_SP1_088.wav",
+        "src": "assets/audio/samples/atg_sp1_088.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_088.json",
+        "duration": "0:22"
+      },
+      {
+        "title": "ATG SP1 089",
+        "file": "ATG_SP1_089.wav",
+        "src": "assets/audio/samples/atg_sp1_089.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_089.json",
+        "duration": "0:20"
+      },
+      {
+        "title": "ATG SP1 090",
+        "file": "ATG_SP1_090.wav",
+        "src": "assets/audio/samples/atg_sp1_090.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_090.json",
+        "duration": "0:26"
+      },
+      {
+        "title": "ATG SP1 091",
+        "file": "ATG_SP1_091.wav",
+        "src": "assets/audio/samples/atg_sp1_091.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_091.json",
+        "duration": "0:18"
+      },
+      {
+        "title": "ATG SP1 092",
+        "file": "ATG_SP1_092.wav",
+        "src": "assets/audio/samples/atg_sp1_092.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_092.json",
+        "duration": "0:20"
+      },
+      {
+        "title": "ATG SP1 093",
+        "file": "ATG_SP1_093.wav",
+        "src": "assets/audio/samples/atg_sp1_093.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_093.json",
+        "duration": "0:09"
+      },
+      {
+        "title": "ATG SP1 094",
+        "file": "ATG_SP1_094.wav",
+        "src": "assets/audio/samples/atg_sp1_094.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_094.json",
+        "duration": "0:13"
+      },
+      {
+        "title": "ATG SP1 095",
+        "file": "ATG_SP1_095.wav",
+        "src": "assets/audio/samples/atg_sp1_095.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_095.json",
+        "duration": "0:34"
+      },
+      {
+        "title": "ATG SP1 096",
+        "file": "ATG_SP1_096.wav",
+        "src": "assets/audio/samples/atg_sp1_096.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_096.json",
+        "duration": "0:39"
+      },
+      {
+        "title": "ATG SP1 097",
+        "file": "ATG_SP1_097.wav",
+        "src": "assets/audio/samples/atg_sp1_097.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_097.json",
+        "duration": "0:20"
+      },
+      {
+        "title": "ATG SP1 098",
+        "file": "ATG_SP1_098.wav",
+        "src": "assets/audio/samples/atg_sp1_098.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_098.json",
+        "duration": "0:12"
+      },
+      {
+        "title": "ATG SP1 099",
+        "file": "ATG_SP1_099.wav",
+        "src": "assets/audio/samples/atg_sp1_099.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_099.json",
+        "duration": "0:22"
+      },
+      {
+        "title": "ATG SP1 100",
+        "file": "ATG_SP1_100.wav",
+        "src": "assets/audio/samples/atg_sp1_100.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_100.json",
+        "duration": "1:16"
+      },
+      {
+        "title": "ATG SP1 101",
+        "file": "ATG_SP1_101.wav",
+        "src": "assets/audio/samples/atg_sp1_101.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_101.json",
+        "duration": "0:39"
+      },
+      {
+        "title": "ATG SP1 102",
+        "file": "ATG_SP1_102.wav",
+        "src": "assets/audio/samples/atg_sp1_102.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_102.json",
+        "duration": "0:31"
+      },
+      {
+        "title": "ATG SP1 103",
+        "file": "ATG_SP1_103.wav",
+        "src": "assets/audio/samples/atg_sp1_103.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_103.json",
+        "duration": "0:42"
+      },
+      {
+        "title": "ATG SP1 104",
+        "file": "ATG_SP1_104.wav",
+        "src": "assets/audio/samples/atg_sp1_104.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_104.json",
+        "duration": "0:24"
+      },
+      {
+        "title": "ATG SP1 105",
+        "file": "ATG_SP1_105.wav",
+        "src": "assets/audio/samples/atg_sp1_105.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_105.json",
+        "duration": "0:15"
+      },
+      {
+        "title": "ATG SP1 106",
+        "file": "ATG_SP1_106.wav",
+        "src": "assets/audio/samples/atg_sp1_106.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_106.json",
+        "duration": "0:32"
+      },
+      {
+        "title": "ATG SP1 107",
+        "file": "ATG_SP1_107.wav",
+        "src": "assets/audio/samples/atg_sp1_107.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_107.json",
+        "duration": "0:24"
+      },
+      {
+        "title": "ATG SP1 108",
+        "file": "ATG_SP1_108.wav",
+        "src": "assets/audio/samples/atg_sp1_108.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_108.json",
+        "duration": "0:07"
+      },
+      {
+        "title": "ATG SP1 109",
+        "file": "ATG_SP1_109.wav",
+        "src": "assets/audio/samples/atg_sp1_109.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_109.json",
+        "duration": "0:27"
+      },
+      {
+        "title": "ATG SP1 110",
+        "file": "ATG_SP1_110.wav",
+        "src": "assets/audio/samples/atg_sp1_110.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_110.json",
+        "duration": "0:08"
+      },
+      {
+        "title": "ATG SP1 111",
+        "file": "ATG_SP1_111.wav",
+        "src": "assets/audio/samples/atg_sp1_111.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_111.json",
+        "duration": "0:42"
+      },
+      {
+        "title": "ATG SP1 112",
+        "file": "ATG_SP1_112.wav",
+        "src": "assets/audio/samples/atg_sp1_112.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_112.json",
+        "duration": "0:27"
+      },
+      {
+        "title": "ATG SP1 113",
+        "file": "ATG_SP1_113.wav",
+        "src": "assets/audio/samples/atg_sp1_113.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_113.json",
+        "duration": "0:23"
+      },
+      {
+        "title": "ATG SP1 114",
+        "file": "ATG_SP1_114.wav",
+        "src": "assets/audio/samples/atg_sp1_114.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_114.json",
+        "duration": "0:10"
+      },
+      {
+        "title": "ATG SP1 115",
+        "file": "ATG_SP1_115.wav",
+        "src": "assets/audio/samples/atg_sp1_115.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_115.json",
+        "duration": "0:07"
+      },
+      {
+        "title": "ATG SP1 116",
+        "file": "ATG_SP1_116.wav",
+        "src": "assets/audio/samples/atg_sp1_116.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_116.json",
+        "duration": "0:17"
+      },
+      {
+        "title": "ATG SP1 117",
+        "file": "ATG_SP1_117.wav",
+        "src": "assets/audio/samples/atg_sp1_117.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_117.json",
+        "duration": "0:22"
+      },
+      {
+        "title": "ATG SP1 118",
+        "file": "ATG_SP1_118.wav",
+        "src": "assets/audio/samples/atg_sp1_118.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_118.json",
+        "duration": "0:23"
+      },
+      {
+        "title": "ATG SP1 119",
+        "file": "ATG_SP1_119.wav",
+        "src": "assets/audio/samples/atg_sp1_119.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_119.json",
+        "duration": "0:11"
+      },
+      {
+        "title": "ATG SP1 120",
+        "file": "ATG_SP1_120.wav",
+        "src": "assets/audio/samples/atg_sp1_120.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_120.json",
+        "duration": "0:18"
+      },
+      {
+        "title": "ATG SP1 121",
+        "file": "ATG_SP1_121.wav",
+        "src": "assets/audio/samples/atg_sp1_121.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_121.json",
+        "duration": "0:12"
+      },
+      {
+        "title": "ATG SP1 122",
+        "file": "ATG_SP1_122.wav",
+        "src": "assets/audio/samples/atg_sp1_122.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_122.json",
+        "duration": "0:19"
+      },
+      {
+        "title": "ATG SP1 123",
+        "file": "ATG_SP1_123.wav",
+        "src": "assets/audio/samples/atg_sp1_123.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_123.json",
+        "duration": "0:18"
+      },
+      {
+        "title": "ATG SP1 124",
+        "file": "ATG_SP1_124.wav",
+        "src": "assets/audio/samples/atg_sp1_124.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_124.json",
+        "duration": "0:26"
+      },
+      {
+        "title": "ATG SP1 125",
+        "file": "ATG_SP1_125.wav",
+        "src": "assets/audio/samples/atg_sp1_125.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_125.json",
+        "duration": "0:10"
+      },
+      {
+        "title": "ATG SP1 126",
+        "file": "ATG_SP1_126.wav",
+        "src": "assets/audio/samples/atg_sp1_126.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_126.json",
+        "duration": "0:19"
+      },
+      {
+        "title": "ATG SP1 127",
+        "file": "ATG_SP1_127.wav",
+        "src": "assets/audio/samples/atg_sp1_127.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_127.json",
+        "duration": "0:20"
+      },
+      {
+        "title": "ATG SP1 128",
+        "file": "ATG_SP1_128.wav",
+        "src": "assets/audio/samples/atg_sp1_128.mp3",
+        "waveform": "assets/waveform/samples/atg_sp1_128.json",
+        "duration": "0:17"
+      }
+    ]
+  },
+  "process": {
+    "heading": "The Artist",
+    "items": [
+      {
+        "src": "assets/process/atg.jpg",
+        "thumb": "assets/process/atg-thumb.jpg",
+        "alt": "ATG in sunglasses and a green shirt, smiling under a cloudy sky",
+        "caption": "ATG"
+      }
+    ]
+  },
+  "notes": {
+    "heading": "Contact + Info",
+    "paragraphs": [
+      "All samples created by ATG on the MPC Live 1.",
+      "All samples are royalty-free and open for all to use any way they want."
+    ],
+    "credits": [
+      {
+        "role": "Made by",
+        "name": "ATG"
+      },
+      {
+        "role": "Made on",
+        "name": "MPC Live 1"
+      },
+      {
+        "role": "Contact",
+        "name": "ATGmixes@gmail.com",
+        "href": "mailto:ATGmixes@gmail.com"
+      },
+      {
+        "role": "Label",
+        "name": "Hill House Records"
+      }
+    ]
+  }
+}

@@ -32,6 +32,9 @@
   };
 
   const pad2 = (n) => String(n).padStart(2, "0");
+  // Sample numbers: 01-99, or 001-128 once a pack runs past 99
+  let sampleWidth = 2;
+  const padN = (n) => String(n).padStart(sampleWidth, "0");
 
   /* ---------- boot ---------- */
 
@@ -128,8 +131,9 @@
     if (!playlist.length && ed.audio?.src) {
       playlist.push({ title: ed.audio.title, src: ed.audio.src, waveform: ed.audio.waveform, label: "Final mix" });
     }
+    sampleWidth = Math.max(2, String((t.samples || []).length).length);
     (t.samples || []).forEach((s, i) => {
-      if (s.src) playlist.push({ title: s.title, src: s.src, waveform: s.waveform, label: `Sample ${pad2(i + 1)}`, download: s.download === true, row: s });
+      if (s.src) playlist.push({ title: s.title, src: s.src, waveform: s.waveform, label: `Sample ${padN(i + 1)}`, download: s.download === true, sample: true, row: s });
     });
   }
 
@@ -149,13 +153,13 @@
   }
 
   function tracklist(t, ed, n) {
-    const mix = el("ol", { class: "tracks" },
-      (t.mix || []).map((m) => trackRow(m, m.no || "", "mix")));
+    const mix = t.mix?.length ? el("ol", { class: "tracks" },
+      t.mix.map((m) => trackRow(m, m.no || "", "mix"))) : null;
     const samples = t.samples?.length ? [
       el("p", { class: "mono tracks-sub" }, t.samplesHeading || "Samples"),
       t.samplesNote ? el("p", { class: "tracks-note" }, t.samplesNote) : null,
       el("ol", { class: "tracks samples" },
-        t.samples.map((s, i) => trackRow(s, pad2(i + 1), "title"))),
+        t.samples.map((s, i) => trackRow(s, padN(i + 1), "title"))),
     ] : [];
     return section("tracklist", n, t, [mix, ...samples]);
   }
@@ -199,7 +203,7 @@
     const body = el("div", { class: "notes-body" },
       (no.paragraphs || []).map((p) => el("p", {}, p)),
       no.credits?.length ? el("dl", { class: "credits" },
-        no.credits.flatMap((c) => [el("dt", {}, c.role), el("dd", {}, c.name)])) : null);
+        no.credits.flatMap((c) => [el("dt", {}, c.role), el("dd", {}, c.href ? el("a", { href: c.href }, c.name) : c.name)])) : null);
     return section("notes", n, no, body);
   }
 
@@ -345,7 +349,7 @@
     // A sample that finishes rolls into the next one; the final mix just stops
     audio.addEventListener("ended", () => {
       setPlaying(false);
-      if (current > 0 && current < playlist.length - 1) loadTrack(current + 1, true);
+      if (playlist[current]?.sample && current < playlist.length - 1) loadTrack(current + 1, true);
     });
     audio.addEventListener("timeupdate", sync);
     audio.addEventListener("loadedmetadata", () => { setDuration(audio.duration); sync(); });
