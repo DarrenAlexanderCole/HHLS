@@ -8,7 +8,8 @@
     "artist": "ATG",
     "edition": "Sample Pack 001",
     "catalog": "ATG : SP1",
-    "intro": "128 royalty-free samples, made on the MPC Live."
+    "intro": "128 royalty-free samples, made on the MPC Live.",
+    "showTitle": false
   },
   "theme": {
     "mode": "light",

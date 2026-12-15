@@ -74,6 +74,13 @@
     if (r.date) time.setAttribute("datetime", r.date);
     // The slash between edition and date only shows when both are there
     if (!binds.edition || !binds.dateDisplay) $(".eyebrow .sep").hidden = true;
+    // "release": {"showTitle": false} keeps the big title for screen readers only
+    // and sets the edition line under the artist name
+    if (r.showTitle === false) {
+      $("#release-title").classList.add("visually-hidden");
+      $(".artist").after($(".eyebrow"));
+      document.body.classList.add("title-hidden");
+    }
     // "cover": {"size": "large"} gives the cover more of the opening spread
     if (ed.cover?.size === "large") document.body.classList.add("cover-large");
 
