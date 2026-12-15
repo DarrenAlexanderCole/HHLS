@@ -8,7 +8,7 @@
     "artist": "ATG",
     "edition": "Sample Pack 001",
     "catalog": "ATG : SP1",
-    "intro": "128 royalty-free samples, made on the MPC Live.",
+    "intro": "128 royalty-free samples, made on the MPC LIVE 1.",
     "showTitle": false
   },
   "theme": {
@@ -943,7 +943,7 @@
   "notes": {
     "heading": "Contact + Info",
     "paragraphs": [
-      "All samples created by ATG on the MPC Live 1.",
+      "All samples created by ATG on the MPC LIVE 1.",
       "All samples are royalty-free and open for all to use any way they want."
     ],
     "credits": [
@@ -953,7 +953,7 @@
       },
       {
         "role": "Made on",
-        "name": "MPC Live 1"
+        "name": "MPC LIVE 1"
       },
       {
         "role": "Contact",
