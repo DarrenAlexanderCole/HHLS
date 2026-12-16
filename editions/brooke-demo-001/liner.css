@@ -117,6 +117,8 @@ h1 {
 }
 .artist { font-size: 18px; font-weight: 500; margin: 14px 0 0; letter-spacing: .01em; }
 .intro { font: italic 400 22px/1.35 var(--serif); color: var(--ink-2); margin: 22px 0 0; max-width: 32ch; }
+.release-link { display: inline-block; align-self: flex-start; margin-top: 18px; text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
+.release-link:hover { color: var(--accent); }
 
 /* Player */
 .player { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--ink); }
@@ -134,6 +136,22 @@ h1 {
 }
 .play:hover { background: transparent; color: var(--ink); }
 .play svg { width: 20px; height: 20px; fill: currentColor; }
+.transport { display: flex; align-items: center; gap: 8px; flex: none; }
+.skip {
+  flex: none;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  display: grid; place-items: center;
+  cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.skip:hover:not(:disabled) { border-color: var(--ink); }
+.skip:disabled { color: var(--muted); opacity: .45; cursor: default; }
+.skip:focus-visible, .play:focus-visible, .wave:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.skip svg { width: 14px; height: 14px; fill: currentColor; }
 .play .i-pause, .is-playing .play .i-play { display: none; }
 .is-playing .play .i-pause { display: block; }
 .player-meta, .dock-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -264,9 +282,12 @@ h1 {
 .dock.show { transform: none; }
 .dock .play { width: 40px; height: 40px; }
 .dock .play svg { width: 16px; height: 16px; }
-.dock-meta { flex: 1; }
-.dock-bar { position: absolute; left: 0; right: 0; top: -1px; height: 2px; }
-.dock-bar span { display: block; height: 100%; width: 0; background: var(--accent); }
+.dock .skip { width: 30px; height: 30px; }
+.dock .skip svg { width: 12px; height: 12px; }
+.dock-meta { flex: 0 1 280px; }
+/* Small seekable waveform in the dock, same behaviour as the big one */
+.dock-wave { flex: 1; height: 36px; margin: 0; min-width: 0; }
+.dock-wave .wave-hover { top: -20px; }
 
 /* Lightbox */
 /* Opened non-modally so the dock stays above it and playback stays in reach */
@@ -318,6 +339,11 @@ body:has(.lightbox[open]) .dock { z-index: 40; transform: none; }
   .lb-prev { left: 4px; } .lb-next { right: 4px; }
   .lb-figure { padding: 60px 16px calc(var(--dock-h) + 64px); }
   .volume { display: none; }
+  /* Phones: dock waveform gets its own full-width row above the controls */
+  :root { --dock-h: 104px; }
+  .dock { flex-wrap: wrap; align-content: center; row-gap: 8px; column-gap: 12px; }
+  .dock-wave { flex: 1 0 100%; order: -1; height: 30px; }
+  .dock-meta { flex: 1; }
   .masthead .mono { display: none; }
 }
 
@@ -334,7 +360,20 @@ body:has(.lightbox[open]) .dock { z-index: 40; transform: none; }
 /* Large cover: the picture takes most of the opening spread on wider screens
    (phones already show it full width) */
 @media (min-width: 821px) {
-  .cover-large .sleeve { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); }
+  /* Cover + title block travel together as one centred pair; the player band below stays full width.
+     The left side gets a bit more of the spare room because the title block's short lines
+     (artist, intro, link) leave white space on the right, so true centre looks left-heavy */
+  .cover-large .sleeve { grid-template-columns: 3fr minmax(0, 580px) min-content 2fr; column-gap: 0; align-items: stretch; row-gap: clamp(36px, 4vw, 56px); }
+  .cover-large .sleeve-cover { grid-column: 2; align-self: start; }
+  /* Title, artist and intro stacked as one block, centred top to bottom beside the cover;
+     the block is as wide as the title's longest word and the intro wraps to match */
+  .cover-large .sleeve-text { grid-column: 3; padding-left: clamp(28px, 5vw, 72px); display: grid; grid-template-columns: min-content; align-content: center; }
+  .cover-large .sleeve-text > * { justify-self: start; }
+  .cover-large .player { grid-column: 1 / -1; margin-top: 0; }
+  /* Volume (and download, when there is one) sits up on the right of the track info */
+  .cover-large .player-foot { margin-left: auto; }
+  .cover-large .wave { margin-bottom: 0; }
+  .cover-large .sleeve { padding-bottom: clamp(32px, 4vw, 52px); }
 }
 
 /* Title hidden: artist leads, edition line sits under it */

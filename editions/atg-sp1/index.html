@@ -29,10 +29,14 @@
 
         <div class="player" id="player">
           <div class="player-head">
-            <button class="play" type="button" aria-label="Play">
-              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
-              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>
-            </button>
+            <div class="transport">
+              <button class="skip prev" type="button" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.5v14H6zM19 5v14L9 12z"/></svg></button>
+              <button class="play" type="button" aria-label="Play">
+                <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+                <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>
+              </button>
+              <button class="skip next" type="button" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5H18v14h-2.5zM5 5v14l10-7z"/></svg></button>
+            </div>
             <div class="player-meta">
               <span class="mono track-label"></span>
               <span class="track-title" data-bind="audioTitle"></span>
@@ -65,15 +69,22 @@
   </footer>
 
   <div class="dock" id="dock" aria-hidden="true">
-    <button class="play" type="button" aria-label="Play">
-      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
-      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>
-    </button>
+    <div class="transport">
+      <button class="skip prev" type="button" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.5v14H6zM19 5v14L9 12z"/></svg></button>
+      <button class="play" type="button" aria-label="Play">
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>
+      </button>
+      <button class="skip next" type="button" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5H18v14h-2.5zM5 5v14l10-7z"/></svg></button>
+    </div>
     <div class="dock-meta">
       <span class="track-title" data-bind="audioTitle"></span>
       <span class="mono time"><span class="t-cur">0:00</span> <span class="muted">/ <span class="t-dur">--:--</span></span></span>
     </div>
-    <div class="dock-bar"><span></span></div>
+    <div class="wave dock-wave" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <canvas></canvas>
+      <span class="wave-hover mono" hidden></span>
+    </div>
   </div>
 
   <dialog class="lightbox" id="lightbox" aria-label="Photograph">

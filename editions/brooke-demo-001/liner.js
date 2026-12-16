@@ -81,8 +81,19 @@
       $(".artist").after($(".eyebrow"));
       document.body.classList.add("title-hidden");
     }
+    // "release": {"link": {"label": "...", "href": "..."}} adds a link under the intro,
+    // e.g. to the site that is releasing the project
+    if (r.link?.href) {
+      $(".intro").after(el("a", { class: "mono release-link", href: r.link.href, target: "_blank", rel: "noopener" },
+        (r.link.label || r.link.href) + " ↗"));
+    }
     // "cover": {"size": "large"} gives the cover more of the opening spread
-    if (ed.cover?.size === "large") document.body.classList.add("cover-large");
+    // and moves the player below as a full-width band, so the cover and title sit level
+    if (ed.cover?.size === "large") {
+      document.body.classList.add("cover-large");
+      $(".sleeve").append($("#player"));
+      $(".player-head").append($(".player-foot"));
+    }
 
     const cover = $("[data-bind-src=cover]");
     if (ed.cover?.src) { cover.src = ed.cover.src; cover.alt = ed.cover.alt || r.title || ""; }
@@ -237,11 +248,9 @@
     const audio = $("#audio");
     const player = $("#player");
     const dock = $("#dock");
-    const wave = $(".wave", player);
-    const canvas = $("canvas", wave);
-    const hover = $(".wave-hover", wave);
+    // Two seekable waveforms: the big one in the sleeve and a small one in the dock
+    const waves = $$(".wave").map((node) => ({ node, canvas: $("canvas", node), hover: $(".wave-hover", node), x: null }));
     const vol = $(".volume input", player);
-    const bar = $(".dock-bar span", dock);
     const dl = $(".download-mp3", player);
     const r = ed.release || {};
 
@@ -250,7 +259,6 @@
     let current = -1;
     let peaks = null;
     let duration = 0;
-    let hoverX = null;
 
     function loadTrack(i, play) {
       const tr = playlist[i];
@@ -273,6 +281,7 @@
       $$(".t-dur").forEach((n) => (n.textContent = tr.row?.duration || "--:--"));
       $$(".track[data-track]").forEach((b) =>
         b.toggleAttribute("aria-current", +b.dataset.track === i));
+      $$(".skip.next").forEach((b) => (b.disabled = i >= playlist.length - 1));
       if (tr.waveform) {
         fetch(tr.waveform).then((res) => res.json()).then((w) => {
           if (current !== i) return;
@@ -305,7 +314,9 @@
 
     const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
-    function draw() {
+    const draw = () => waves.forEach(drawWave);
+
+    function drawWave({ canvas, x: hoverX }) {
       const dpr = window.devicePixelRatio || 1;
       const w = canvas.clientWidth, h = canvas.clientHeight;
       if (!w) return;
@@ -344,9 +355,10 @@
       const t = audio.currentTime;
       $$(".t-cur").forEach((n) => (n.textContent = fmt(t)));
       const pct = duration ? (t / duration) * 100 : 0;
-      bar.style.width = pct + "%";
-      wave.setAttribute("aria-valuenow", Math.round(pct));
-      wave.setAttribute("aria-valuetext", fmt(t));
+      waves.forEach(({ node }) => {
+        node.setAttribute("aria-valuenow", Math.round(pct));
+        node.setAttribute("aria-valuetext", fmt(t));
+      });
       draw();
     };
 
@@ -358,7 +370,18 @@
 
     const toggle = () => (audio.paused ? audio.play().catch(() => {}) : audio.pause());
 
+    // Back restarts the track if it's a few seconds in, otherwise steps back one
+    const prev = () => {
+      if (audio.currentTime > 3 || current === 0) { audio.currentTime = 0; sync(); }
+      else loadTrack(current - 1, !audio.paused);
+    };
+    const next = () => { if (current < playlist.length - 1) loadTrack(current + 1, !audio.paused); };
+
     $$(".play").forEach((b) => b.addEventListener("click", toggle));
+    $$(".skip.prev").forEach((b) => b.addEventListener("click", prev));
+    $$(".skip.next").forEach((b) => b.addEventListener("click", next));
+    // A single-track edition has nowhere to skip to
+    if (playlist.length < 2) $$(".skip").forEach((b) => (b.hidden = true));
     audio.addEventListener("play", () => setPlaying(true));
     audio.addEventListener("pause", () => setPlaying(false));
     // A sample that finishes rolls into the next one; the final mix just stops
@@ -372,43 +395,50 @@
 
     vol.addEventListener("input", () => (audio.volume = +vol.value));
 
-    // Scrubbing: click, drag (mouse or touch), keyboard
-    const fraction = (e) => {
-      const r = wave.getBoundingClientRect();
-      return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-    };
+    // Scrubbing on either waveform: click, drag (mouse or touch), keyboard
     const seekTo = (f) => {
       if (!duration) return;
       audio.currentTime = f * duration;
       sync();
     };
-    let dragging = false;
-    wave.addEventListener("pointerdown", (e) => {
-      dragging = true;
-      wave.setPointerCapture(e.pointerId);
-      seekTo(fraction(e));
-    });
-    wave.addEventListener("pointermove", (e) => {
-      const f = fraction(e);
-      hoverX = f * wave.clientWidth;
-      if (duration && (e.pointerType === "mouse" || dragging)) {
-        hover.hidden = false;
-        hover.style.left = hoverX + "px";
-        hover.textContent = fmt(f * duration);
-      }
-      if (dragging) seekTo(f); else draw();
-    });
-    const endDrag = () => { dragging = false; };
-    wave.addEventListener("pointerup", endDrag);
-    wave.addEventListener("pointercancel", endDrag);
-    wave.addEventListener("pointerleave", () => { if (!dragging) { hoverX = null; hover.hidden = true; draw(); } });
-    wave.addEventListener("keydown", (e) => {
-      const step = e.shiftKey ? 30 : 5;
-      if (e.key === "ArrowRight") { audio.currentTime = Math.min(duration, audio.currentTime + step); e.preventDefault(); }
-      else if (e.key === "ArrowLeft") { audio.currentTime = Math.max(0, audio.currentTime - step); e.preventDefault(); }
-      else if (e.key === "Home") { audio.currentTime = 0; e.preventDefault(); }
-      else if (e.key === "End") { audio.currentTime = duration; e.preventDefault(); }
-      sync();
+    waves.forEach((w) => {
+      const { node, hover } = w;
+      const fraction = (e) => {
+        const r = node.getBoundingClientRect();
+        return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      };
+      let dragging = false;
+      node.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        node.setPointerCapture(e.pointerId);
+        seekTo(fraction(e));
+      });
+      node.addEventListener("pointermove", (e) => {
+        const f = fraction(e);
+        w.x = f * node.clientWidth;
+        if (duration && (e.pointerType === "mouse" || dragging)) {
+          hover.hidden = false;
+          hover.style.left = w.x + "px";
+          hover.textContent = fmt(f * duration);
+        }
+        if (dragging) seekTo(f); else drawWave(w);
+      });
+      const endDrag = (e) => {
+        dragging = false;
+        // Touch has no hover, so clear the marker once the finger lifts
+        if (e.pointerType !== "mouse") { w.x = null; hover.hidden = true; drawWave(w); }
+      };
+      node.addEventListener("pointerup", endDrag);
+      node.addEventListener("pointercancel", endDrag);
+      node.addEventListener("pointerleave", () => { if (!dragging) { w.x = null; hover.hidden = true; drawWave(w); } });
+      node.addEventListener("keydown", (e) => {
+        const step = e.shiftKey ? 30 : 5;
+        if (e.key === "ArrowRight") { audio.currentTime = Math.min(duration, audio.currentTime + step); e.preventDefault(); }
+        else if (e.key === "ArrowLeft") { audio.currentTime = Math.max(0, audio.currentTime - step); e.preventDefault(); }
+        else if (e.key === "Home") { audio.currentTime = 0; e.preventDefault(); }
+        else if (e.key === "End") { audio.currentTime = duration; e.preventDefault(); }
+        sync();
+      });
     });
 
     // Space bar plays/pauses unless the listener is in a form field or button
@@ -425,11 +455,13 @@
       const visible = pinned || !playerInView;
       dock.classList.toggle("show", visible);
       dock.setAttribute("aria-hidden", String(!visible));
+      // The dock waveform may not have been sized yet, so draw it on the way in
+      if (visible) requestAnimationFrame(draw);
     }
     let playerInView = true;
     new IntersectionObserver(([entry]) => {
       playerInView = entry.isIntersecting;
-      dock.classList.toggle("show", pinned ? true : !playerInView);
+      showDock(false);
     }).observe(player);
 
     // Lock screen / headphone controls (metadata is set per track in loadTrack)
@@ -437,8 +469,8 @@
       navigator.mediaSession.setActionHandler("play", () => audio.play());
       navigator.mediaSession.setActionHandler("pause", () => audio.pause());
       navigator.mediaSession.setActionHandler("seekto", (d) => { audio.currentTime = d.seekTime; });
-      navigator.mediaSession.setActionHandler("previoustrack", () => loadTrack(Math.max(0, current - 1), true));
-      navigator.mediaSession.setActionHandler("nexttrack", () => current < playlist.length - 1 && loadTrack(current + 1, true));
+      navigator.mediaSession.setActionHandler("previoustrack", prev);
+      navigator.mediaSession.setActionHandler("nexttrack", next);
     }
 
     let raf;

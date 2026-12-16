@@ -4,12 +4,15 @@
     "year": "2026"
   },
   "release": {
-    "title": "ATG SP1",
+    "title": "Selective Hearing",
     "artist": "ATG",
-    "edition": "Sample Pack 001",
-    "catalog": "ATG : SP1",
-    "intro": "128 royalty-free samples, made on the MPC LIVE 1.",
-    "showTitle": false
+    "edition": "SP1",
+    "catalog": "ATG : SP1 : SELECTIVE HEARING",
+    "intro": "128 loops and phrases, played live on the MPC Live and captured on the MPC Sample.",
+    "link": {
+      "label": "Download on DSB",
+      "href": "https://hsdsb.app/sounds/atg-sp1/"
+    }
   },
   "theme": {
     "mode": "light",
@@ -17,7 +20,7 @@
   },
   "cover": {
     "src": "assets/artwork/cover.jpg",
-    "alt": "ATG SP1 cover: a pale brick chimney and a power pole strung with wires against a clear blue sky",
+    "alt": "SP1: Selective Hearing cover: a power pole strung with wires against a clear blue sky, between a pale brick wall and a red brick chimney, with ATG SP1 lettered in the corner",
     "size": "large"
   },
   "sections": [
@@ -944,8 +947,9 @@
   "notes": {
     "heading": "Contact + Info",
     "paragraphs": [
-      "All samples created by ATG on the MPC LIVE 1.",
-      "All samples are royalty-free and open for all to use any way they want."
+      "ATG built every sound in free-form jam sessions on the MPC Live 1, then captured them on the MPC Sample.",
+      "No sequencer, no DAW, so every loop keeps its own tempo and feel. The loops run long on purpose.",
+      "Royalty-free. Use them any way you want; credit is welcome but not required."
     ],
     "credits": [
       {
@@ -954,7 +958,11 @@
       },
       {
         "role": "Made on",
-        "name": "MPC LIVE 1"
+        "name": "MPC Live 1"
+      },
+      {
+        "role": "Captured on",
+        "name": "MPC Sample"
       },
       {
         "role": "Contact",
@@ -964,6 +972,11 @@
       {
         "role": "Label",
         "name": "Hill House Records"
+      },
+      {
+        "role": "Released via",
+        "name": "DSB",
+        "href": "https://hsdsb.app/sounds/atg-sp1/"
       }
     ]
   },
@@ -971,9 +984,9 @@
     "heading": "Downloads",
     "items": [
       {
-        "label": "ATG SP1 — full sample pack",
-        "href": "https://drive.google.com/file/d/1GjTauVQFlV2bQv1GnFsd9EYA7lCkgbYw/view?usp=drive_link",
-        "meta": "Google Drive"
+        "label": "Download SP1: Selective Hearing",
+        "href": "https://hsdsb.app/sounds/atg-sp1/",
+        "meta": "629 MB · on DSB"
       }
     ]
   }
