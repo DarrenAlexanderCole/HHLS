@@ -54,6 +54,7 @@
 
     document.documentElement.dataset.theme = theme.mode || "light";
     if (theme.accent) document.documentElement.style.setProperty("--accent", theme.accent);
+    if (theme.mode === "blueprint") roomView(ed.cover);
     document.title = [r.title, r.artist].filter(Boolean).join(" — ") + " · " + (label.name || "HHLS");
 
     const binds = {
@@ -89,6 +90,9 @@
     }
     // "cover": {"size": "large"} gives the cover more of the opening spread
     // and moves the player below as a full-width band, so the cover and title sit level
+    // Blueprint: title and player hover side by side over the studio floor
+    if (theme.mode === "blueprint" && ed.cover?.size !== "large") $(".sleeve").append($("#player"));
+    scrollCue();
     if (ed.cover?.size === "large") {
       document.body.classList.add("cover-large");
       $(".sleeve").append($("#player"));
@@ -260,7 +264,16 @@
     let peaks = null;
     let duration = 0;
 
+    // Switching while sound is playing: fade the current track out first so the
+    // cut doesn't click. The newest request wins if the listener clicks around quickly.
+    let swap = 0;
     function loadTrack(i, play) {
+      const id = ++swap;
+      if (fader && !audio.paused) fader.out(70).then(() => { if (id === swap) switchTo(i, play); });
+      else switchTo(i, play);
+    }
+
+    function switchTo(i, play) {
       const tr = playlist[i];
       if (!tr) return;
       current = i;
@@ -368,7 +381,11 @@
       if (on) showDock(true);
     };
 
-    const toggle = () => (audio.paused ? audio.play().catch(() => {}) : audio.pause());
+    const toggle = () => {
+      if (audio.paused) audio.play().catch(() => {});
+      else if (fader) fader.out(60).then(() => audio.pause());
+      else audio.pause();
+    };
 
     // Back restarts the track if it's a few seconds in, otherwise steps back one
     const prev = () => {
@@ -542,5 +559,279 @@
     if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
     touchX = null;
   });
+
+
+  /* ---------- listening: graphic EQ levels and a beat light ----------
+     The audio element is routed through an analyser once playback starts.
+     cb(levels[16] | null, beat, pulse, {low, mid, high}) runs every frame while sound is playing. */
+  /* ---------- scroll cue ----------
+     A small "Scroll" arrow under the title block, shown only while there is
+     more of the edition below the first screen. It fades once the listener scrolls. */
+  function scrollCue() {
+    const cue = el("button", { class: "scroll-cue mono", type: "button", "aria-label": "Scroll down to the rest of the edition" },
+      "Scroll",
+      el("span", { class: "chev", "aria-hidden": "true" }));
+    $(".sleeve-text").append(cue);
+    cue.addEventListener("click", () => {
+      const target = $("#sections > *") || $(".colophon");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    const check = () => {
+      const more = document.documentElement.scrollHeight - innerHeight > 120;
+      cue.classList.toggle("show", more && scrollY < 60);
+    };
+    addEventListener("scroll", check, { passive: true });
+    addEventListener("resize", check);
+    addEventListener("load", check);
+    requestAnimationFrame(() => requestAnimationFrame(check));
+    setTimeout(check, 1200);
+  }
+
+  // Set once audio runs through Web Audio: short gain ramps that take the click out of cuts
+  let fader = null;
+
+  function listen(cb) {
+    const audio = $("#audio");
+    if (!audio || !(window.AudioContext || window.webkitAudioContext)) return;
+    const lamps = $$(".player-head, .dock").map((host) => {
+      const lamp = el("span", { class: "beat mono", "aria-hidden": "true" }, el("i"), "Beat");
+      host.append(lamp);
+      return lamp;
+    });
+    let ctx, an, bins, raf = 0, avg = 0, lastBeat = 0, pulse = 0;
+    const DRIVERS = [[35, 200], [200, 2500], [2500, 16000]], peak = [.05, .05, .05];
+    const edges = Array.from({ length: 17 }, (_, i) => 40 * Math.pow(16000 / 40, i / 16)); // 16 log-spaced bands
+    const setup = () => {
+      if (ctx) return true;
+      try {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const src = ctx.createMediaElementSource(audio);
+        an = ctx.createAnalyser();
+        an.fftSize = 2048; an.smoothingTimeConstant = .72;
+        const gain = ctx.createGain();
+        src.connect(gain); gain.connect(an); an.connect(ctx.destination);
+        bins = new Uint8Array(an.frequencyBinCount);
+        const ramp = (to, ms) => {
+          const t = ctx.currentTime, g = gain.gain;
+          g.cancelScheduledValues(t);
+          g.setValueAtTime(g.value, t);
+          g.linearRampToValueAtTime(to, t + ms / 1000);
+        };
+        fader = {
+          out: (ms) => { ramp(0, ms); return new Promise((res) => setTimeout(res, ms + 15)); },
+          in: (ms) => { gain.gain.setValueAtTime(0, ctx.currentTime); ramp(1, ms); },
+        };
+        // every start (new track or resume) comes in on a short fade
+        audio.addEventListener("playing", () => fader.in(45));
+        // jumping around the waveform: duck while seeking, come back in once it lands
+        audio.addEventListener("seeking", () => { if (!audio.paused) ramp(0, 20); });
+        audio.addEventListener("seeked", () => { if (!audio.paused) fader.in(45); });
+        return true;
+      } catch (e) { console.warn("[HHLS] EQ unavailable", e); ctx = null; return false; }
+    };
+    const frame = (t) => {
+      raf = requestAnimationFrame(frame);
+      an.getByteFrequencyData(bins);
+      const hz = ctx.sampleRate / an.fftSize;
+      const levels = edges.slice(0, 16).map((lo, b) => {
+        const i0 = Math.max(1, Math.floor(lo / hz)), i1 = Math.max(i0 + 1, Math.ceil(edges[b + 1] / hz));
+        let m = 0; for (let i = i0; i < i1 && i < bins.length; i++) m = Math.max(m, bins[i]);
+        return Math.min(1, Math.pow(m / 255, 1.6) * (1 + b * .03));
+      });
+      // beat: low-end energy jumping well above its recent average
+      let e = 0; const lo1 = Math.ceil(150 / hz);
+      for (let i = 1; i <= lo1; i++) e += bins[i];
+      e /= lo1 * 255;
+      avg = avg * .95 + e * .05;
+      let beat = false;
+      if (e > .3 && e > avg * 1.28 && t - lastBeat > 260) {
+        beat = true; lastBeat = t; pulse = 1;
+        lamps.forEach((l) => { l.classList.add("on"); setTimeout(() => l.classList.remove("on"), 110); });
+      }
+      pulse *= .86;
+      // driver energy for lows / mids / highs, each auto-levelled against its own recent peak
+      const drive = ["low", "mid", "high"].reduce((o, band, n) => {
+        const [f0, f1] = DRIVERS[n];
+        const i0 = Math.max(1, Math.floor(f0 / hz)), i1 = Math.min(bins.length, Math.ceil(f1 / hz));
+        let sum = 0; for (let i = i0; i < i1; i++) sum += bins[i];
+        const v = sum / Math.max(1, i1 - i0) / 255;
+        peak[n] = Math.max(v, peak[n] * .996, .05);
+        o[band] = Math.pow(v / peak[n], 3);
+        return o;
+      }, {});
+      cb(levels, beat, pulse, drive);
+    };
+    const stop = () => {
+      cancelAnimationFrame(raf); raf = 0;
+      let k = 0; const fall = () => { if (raf || k++ > 30) return; cb(null, false, 0); requestAnimationFrame(fall); };
+      fall();
+    };
+    audio.addEventListener("play", () => {
+      if (!setup()) return;
+      if (ctx.state === "suspended") ctx.resume();
+      if (!raf && !matchMedia("(prefers-reduced-motion: reduce)").matches) raf = requestAnimationFrame(frame);
+    });
+    audio.addEventListener("pause", stop);
+    audio.addEventListener("ended", stop);
+  }
+
+  /* ---------- blueprint room ----------
+     A window frame onto a listening room in one-point perspective, drawn to
+     the viewport. Arriving from the building, the view starts pressed up
+     against the glass and steps back; scrolling eases a little closer in. */
+  function roomView(coverInfo) {
+    const root = document.documentElement;
+    const view = el("div", { class: "room-view", "aria-hidden": "true" });
+    const cam = el("div", { class: "cam" });
+    view.append(cam);
+    // the cover hangs in the frame on the back wall
+    const art = coverInfo?.src ? el("img", { class: "room-art", src: coverInfo.src, alt: "" }) : null;
+    let aspect = 1;
+    // graphic EQ canvas (drawn into the console) and the audio analysis that drives it
+    const eq = el("canvas", { class: "room-eq" });
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    let eqBox = { x: 0, y: 0, w: 0, h: 0 };
+    const peaksHold = [];
+    const paintEq = (levels) => {
+      const ctx = eq.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, eqBox.w, eqBox.h);
+      const G = eqBox.w < 160 ? 4 : 5, cols = Math.floor(eqBox.w / G), rows = Math.max(3, Math.floor(eqBox.h / G));
+      const bands = 16, per = Math.max(1, Math.floor(cols / bands));
+      const accent = getComputedStyle(root).getPropertyValue("--accent").trim() || "#a8874a";
+      for (let c = 0; c < cols; c++) {
+        const b = Math.min(bands - 1, Math.floor(c / per)), gap = c % per === per - 1 && per > 2;
+        const v = levels ? levels[b] : 0, lit = Math.round(v * rows), hold = peaksHold[b] || 0;
+        for (let r = 0; r < rows; r++) {
+          const up = rows - 1 - r, on = !gap && up < lit;
+          const pk = !gap && levels && hold > .04 && up === Math.round(hold * rows) - 1;
+          ctx.globalAlpha = on ? (up > rows * .75 ? 1 : .85) : pk ? .9 : gap ? 0 : .08;
+          ctx.fillStyle = on || pk ? accent : "#dfe7ea";
+          ctx.beginPath();
+          ctx.arc(c * G + G / 2, r * G + G / 2, on || pk ? G * .26 : G * .17, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+    };
+    listen((levels, beat, pulse, drive) => {
+      const d = drive || { low: 0, mid: 0, high: 0 };
+      // woofer moves the most and also kicks on the beat; tweeter the least
+      view.style.setProperty("--low", (1 + Math.max(d.low * .16, pulse * .14)).toFixed(3));
+      view.style.setProperty("--mid", (1 + d.mid * .12).toFixed(3));
+      view.style.setProperty("--high", (1 + d.high * .14).toFixed(3));
+      if (levels) levels.forEach((v, b) => { peaksHold[b] = Math.max(v, (peaksHold[b] || 0) - .012); });
+      paintEq(levels);
+    });
+    if (art) art.addEventListener("load", () => { aspect = art.naturalWidth / art.naturalHeight || 1; draw(); });
+    document.body.prepend(view);
+
+    let entering = false;
+    try { entering = !!sessionStorage.getItem("hhls-enter"); sessionStorage.removeItem("hhls-enter"); } catch (e) {}
+    if (entering) {
+      root.classList.add("entering");
+      setTimeout(() => root.classList.remove("entering"), 3200);
+    }
+
+    // Leaving for the building: tell it which window to pull back out of
+    const slug = location.pathname.split("/").filter(Boolean).pop();
+    $$(".masthead a").forEach((a) => a.addEventListener("click", () => {
+      try { sessionStorage.setItem("hhls-leave", slug); } catch (e) {}
+    }));
+
+    const draw = () => {
+      const W = innerWidth, H = innerHeight;
+      const m = Math.round(Math.min(W, H) * (W < 700 ? .025 : .045)), t = W < 700 ? 8 : 14;
+      // keep the window's top edge clear of the masthead text (measured at the top of the page)
+      const mark = $(".masthead");
+      const clear = mark ? Math.max(...$$(".masthead > *").map((n) => n.getBoundingClientRect().bottom + scrollY)) + 7 : 0;
+      const mt = Math.max(m, Math.round(clear));
+      const x0 = m + t, y0 = mt + t, x1 = W - m - t, y1 = H - m - t * 2;
+      const k = W < 700 ? .5 : .44;                    // back wall size
+      const vx = W / 2, vy = y0 + (y1 - y0) * .44;     // vanishing point
+      // point on the floor/ceiling plane: u across, depth 0 (window) → 1 (back wall)
+      const z = (d) => 1 / (1 + d * (1 / k - 1));
+      const pt = (x, y, d) => [vx + (x - vx) * z(d), vy + (y - vy) * z(d)];
+      const fl = (u, d) => pt(x0 + (x1 - x0) * u, y1, d);
+      const [a0, b0] = pt(x0, y0, 1), [a1, b1] = pt(x1, y1, 1);
+      const bw = a1 - a0, bh = b1 - b0;
+      const s = [];
+      let dl = 0; const st = () => `pathLength="1" style="--d:${(dl += .025).toFixed(3)}s"`;
+      const L = (p, q, c = "ln") => s.push(`<line class="${c}" ${st()} x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`);
+      const R = (x, y, w, h, c = "ln") => s.push(`<rect class="${c}" ${st()} x="${x}" y="${y}" width="${w}" height="${h}"/>`);
+      const poly = (pts, c = "ln") => s.push(`<polygon class="${c}" ${st()} points="${pts.map((p) => p.join(",")).join(" ")}"/>`);
+
+      // room shell
+      R(a0, b0, bw, bh);
+      L([x0, y0], [a0, b0]); L([x1, y0], [a1, b0]); L([x0, y1], [a0, b1]); L([x1, y1], [a1, b1]);
+      // floorboards
+      for (let i = 1; i < 12; i++) L(fl(i / 12, 0), fl(i / 12, 1), "ln2");
+      // rug
+      poly([fl(.28, .3), fl(.72, .3), fl(.72, .78), fl(.28, .78)], "ln2");
+      // a window in the left wall
+      const lw = (d, h) => pt(x0, y0 + (y1 - y0) * h, d);
+      poly([lw(.25, .2), lw(.6, .2), lw(.6, .62), lw(.25, .62)], "ln2");
+      L(lw(.425, .2), lw(.425, .62), "ln2");
+      // acoustic panels on the right wall
+      const rw = (d, h) => pt(x1, y0 + (y1 - y0) * h, d);
+      [[.15, .32], [.4, .55], [.62, .76]].forEach(([d0, d1]) => poly([rw(d0, .18), rw(d1, .18), rw(d1, .58), rw(d0, .58)], "ln2"));
+      // pendant lamp from the ceiling
+      const cp = pt(vx, y0, .55), drop = bh * .32;
+      L(cp, [cp[0], cp[1] + drop], "ln2");
+      poly([[cp[0] - bw * .035, cp[1] + drop], [cp[0] + bw * .035, cp[1] + drop], [cp[0] + bw * .07, cp[1] + drop + bh * .07], [cp[0] - bw * .07, cp[1] + drop + bh * .07]]);
+      // back wall: speakers, console, turntable, a framed record
+      const spW = bw * .11, spH = bh * .5;
+      [a0 + bw * .08, a1 - bw * .08 - spW].forEach((x) => {
+        R(x, b1 - spH, spW, spH);
+        // three drivers, top to bottom: highs (tweeter), mids, lows (woofer)
+        const sx = x + spW / 2;
+        [["high", .17, .15], ["mid", .41, .25], ["low", .74, .36]].forEach(([band, at, r]) => {
+          const cy = b1 - spH + spH * at;
+          s.push(`<circle class="ln2" ${st()} cx="${sx}" cy="${cy}" r="${spW * (r + .05)}"/>`);           // surround
+          s.push(`<circle class="ln2 cone cone-${band}" ${st()} cx="${sx}" cy="${cy}" r="${spW * r}"/>`); // cone
+          s.push(`<circle class="ln2 cone cone-${band}" cx="${sx}" cy="${cy}" r="${spW * r * .36}"/>`);   // dust cap
+        });
+      });
+      const cw = bw * .44, ch = bh * .2, cx0 = a0 + (bw - cw) / 2;
+      R(cx0, b1 - ch, cw, ch);
+      eqBox = { x: cx0 + 6, y: b1 - ch + 6, w: cw - 12, h: ch - 12 }; // graphic EQ on the console front
+      R(cx0 + cw * .08, b1 - ch - bh * .04, cw * .3, bh * .04, "ln2");
+      s.push(`<ellipse class="ln2" ${st()} cx="${cx0 + cw * .21}" cy="${b1 - ch - bh * .04}" rx="${cw * .1}" ry="${bh * .012}"/>`);
+      // picture frame above the console, shaped to the cover
+      const fh2 = Math.min(bh * .6, bw * .5 / aspect), fw2 = fh2 * aspect, fx = vx - fw2 / 2, fy = b0 + bh * .08;
+      R(fx, fy, fw2, fh2); R(fx + 5, fy + 5, fw2 - 10, fh2 - 10, "ln2");
+      if (art) Object.assign(art.style, { left: fx + 9 + "px", top: fy + 9 + "px", width: fw2 - 18 + "px", height: fh2 - 18 + "px" });
+      else s.push(`<circle class="ln2" ${st()} cx="${vx}" cy="${fy + fh2 / 2}" r="${fh2 * .3}"/>`);
+
+      // the window we are looking through: frame, transom, sill
+      const f = [];
+      f.push(`<rect class="frame" x="${m}" y="${mt}" width="${W - 2 * m}" height="${H - m - mt - t}"/>`);
+      f.push(`<rect class="frame" x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}"/>`);
+      const ty = y0 + (y1 - y0) * .16;
+      f.push(`<line class="ln" x1="${x0}" y1="${ty}" x2="${x1}" y2="${ty}"/><line class="ln2" x1="${x0}" y1="${ty + 5}" x2="${x1}" y2="${ty + 5}"/>`);
+      f.push(`<rect class="frame" x="${m - 12}" y="${H - m - t}" width="${W - 2 * m + 24}" height="${t * .7}"/>`);
+
+      cam.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${s.join("")}${f.join("")}</svg>`;
+      if (art) cam.append(art);
+      cam.append(eq);
+      Object.assign(eq.style, { left: eqBox.x + "px", top: eqBox.y + "px", width: eqBox.w + "px", height: eqBox.h + "px" });
+      eq.width = Math.round(eqBox.w * dpr); eq.height = Math.round(eqBox.h * dpr);
+      paintEq(null);
+    };
+
+    // Scrolling down the page moves a step into the room
+    const lean = () => {
+      if (root.classList.contains("entering")) return;
+      const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      cam.style.transform = `scale(${1 + Math.min(1, scrollY / max) * .12})`;
+    };
+    draw(); lean();
+    let raf;
+    addEventListener("resize", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { draw(); lean(); }); });
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      addEventListener("scroll", () => requestAnimationFrame(lean), { passive: true });
+      cam.addEventListener("animationend", lean);
+    }
+  }
 
 })();

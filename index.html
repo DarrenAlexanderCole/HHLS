@@ -2,44 +2,404 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Hill House Listening Sessions</title>
+  <meta name="description" content="A place to listen to current releases from Hill House Records. Relax and enjoy the sounds, thank you for being here.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
   <style>
-    :root { --paper: #f2eee5; --ink: #1d1c1a; --muted: #7d776c; --rule: #cfc7b6; --accent: #a8874a; }
-    @media (prefers-color-scheme: dark) {
-      :root { --paper: #161513; --ink: #ece6da; --muted: #8d8679; --rule: #36332e; }
+    /* Blueprint sheet: black ground, white linework, warm light in the windows */
+    :root {
+      --ground: #060708;
+      --line: #dfe7ea;
+      --line-2: rgb(223 231 234 / .55);
+      --faint: rgb(223 231 234 / .2);
+      --grid: rgb(150 180 200 / .055);
+      --muted: #7b878d;
+      --glow: #d9ab62;
+      color-scheme: dark;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 "Inter Tight", Helvetica, Arial, sans-serif; }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
-    header { display: flex; justify-content: space-between; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+    html, body { margin: 0; }
+    body {
+      background-color: var(--ground);
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--line);
+      font: 16px/1.5 "Inter Tight", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .mono { font: 11px/1.4 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
     .mark { font-weight: 600; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; }
-    .mono { font: 11.5px "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-    h1 { font: 400 clamp(44px, 8vw, 88px)/.95 "Instrument Serif", Georgia, serif; margin: 64px 0 48px; }
-    ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
-    a { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--rule); color: inherit; text-decoration: none; align-items: baseline; }
-    a:hover .t { color: var(--accent); }
-    .t { font: 400 30px/1.15 "Instrument Serif", Georgia, serif; }
-    .a { display: block; color: var(--muted); font-size: 14px; }
+
+    .stage { max-width: 980px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px) 40px; }
+    header { display: flex; justify-content: space-between; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--faint); }
+    .heading { padding: 48px 0 8px; display: flex; justify-content: space-between; align-items: end; gap: 16px 24px; flex-wrap: wrap; }
+    h1 { font: 400 clamp(44px, 8vw, 84px)/.95 "Instrument Serif", Georgia, serif; margin: 0; }
+    .heading .mono { text-align: right; margin: 0; max-width: 38ch; }
+
+    /* The elevation: SVG linework underneath, real links laid over each floor */
+    .elev { position: relative; margin-top: 24px; }
+    .elev svg { display: block; overflow: visible; }
+    .ln { fill: none; stroke: var(--line); stroke-width: 1; }
+    .ln2 { fill: none; stroke: var(--line-2); stroke-width: 1; }
+    .lnf { fill: none; stroke: var(--faint); stroke-width: 1; }
+    .dash { stroke-dasharray: 6 5; }
+    .glass { fill: var(--glow); fill-opacity: 0; transition: fill-opacity .4s; }
+    .room { transition: stroke .3s; }
+    .floor.on .glass { fill-opacity: .12; }
+    .floor.on .room { stroke: var(--glow); }
+    svg text { font: 10px "IBM Plex Mono", monospace; letter-spacing: .08em; fill: var(--muted); }
+
+    /* Line drawing on first load */
+    .draw .ln, .draw .ln2, .draw .lnf { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s cubic-bezier(.5,0,.2,1) forwards; animation-delay: var(--d, 0s); }
+    .draw .dash { stroke-dasharray: 6 5; stroke-dashoffset: 0; }
+    .draw .dash, .draw text, .draw path, .draw .fillh { opacity: 0; animation: fade .8s ease forwards; animation-delay: calc(var(--d, 0s) + .8s); }
+    .elev.drawing .tag { opacity: 0; animation: fade .9s ease forwards; animation-delay: var(--d, 0s); }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes fade { to { opacity: 1; } }
+
+    .tag { position: absolute; display: block; color: inherit; text-decoration: none; z-index: 1; }
+    .tag .lvl { display: block; }
+    .tag .t { display: block; font: 400 clamp(24px, 3.4vw, 34px)/1.05 "Instrument Serif", Georgia, serif; margin-top: 4px; transition: color .3s; }
+    .tag .a { display: block; margin-top: 4px; }
+    a.tag:hover .t, a.tag:focus-visible .t, a.tag.on .t { color: var(--glow); }
+    a.tag:focus-visible { outline: 1px solid var(--glow); outline-offset: 6px; }
+    .hit { position: absolute; display: block; }
+    .meter { position: absolute; pointer-events: none; }
+    .elev.drawing .meter { opacity: 0; animation: fade 1s ease 1.2s forwards; }
+
+    .sign { position: absolute; display: grid; place-items: center; font-weight: 600; letter-spacing: .34em; text-indent: .34em; text-transform: uppercase; font-size: clamp(10px, 1.6vw, 13px); }
+
+    /* Title block, as on a drawing sheet */
+    .titleblock { margin-top: 40px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; border: 1px solid var(--faint); }
+    .titleblock > div { padding: 10px 12px; border-left: 1px solid var(--faint); }
+    .titleblock > div:first-child { border-left: 0; }
+    .titleblock b { display: block; font: 400 15px/1.3 "Inter Tight", sans-serif; color: var(--line); margin-top: 4px; letter-spacing: .02em; text-transform: none; }
+    @media (max-width: 640px) {
+      .titleblock { grid-template-columns: 1fr 1fr; }
+      .titleblock > div:nth-child(3) { border-left: 0; }
+      .titleblock > div:nth-child(n+3) { border-top: 1px solid var(--faint); }
+      .heading .mono { text-align: left; }
+    }
+
+    /* Into the window */
+    .veil { position: fixed; inset: 0; background: var(--ground); opacity: 0; pointer-events: none; transition: opacity .35s ease; z-index: 10; }
+    .veil.on { opacity: 1; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .glass, .room, .tag .t { transition: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="stage" id="stage">
     <header><span class="mark">Hill House Records</span><span class="mono">HHLS</span></header>
-    <h1>Listening Sessions</h1>
-    <ul>
-      <li><a href="editions/atg-sp1/">
-        <span><span class="t">Selective Hearing</span><span class="a">ATG · SP1</span></span>
-        <span class="mono">ATG : SP1 : SELECTIVE HEARING</span>
-      </a></li>
-      <li><a href="editions/brooke-demo-001/">
-        <span><span class="t">Brooke Demo</span><span class="a">ATG X WWK8</span></span>
-        <span class="mono">ATG X WWK8 : 120626</span>
-      </a></li>
-    </ul>
+    <div class="heading">
+      <h1>Listening Sessions</h1>
+      <p class="mono">A place to listen to current releases from Hill House Records. Relax and enjoy the sounds, thank you for being here.</p>
+    </div>
+    <div class="elev" id="elev"></div>
+    <div class="titleblock mono">
+      <div>Project<b>Hill House Listening Sessions</b></div>
+      <div>Drawing<b>Front Elevation</b></div>
+      <div>Sheet<b>A-101</b></div>
+      <div>Floors<b id="floors"></b></div>
+    </div>
   </div>
+  <div class="veil" id="veil"></div>
+
+  <script>
+  (() => {
+    // One open floor per edition, oldest first. The newest takes the top floor;
+    // every floor below the open ones is part of the drawing only.
+    const EDITIONS = [
+      // wave: the edition's own waveform files, played across the floor's dot-matrix windows
+      { slug: "brooke-demo-001", title: "Brooke Demo", artist: "ATG X WWK8", catalog: "ATG X WWK8 : 120626",
+        wave: ["assets/waveform/peaks.json"] },
+      { slug: "atg-sp1", title: "Selective Hearing", artist: "ATG · SP1", catalog: "ATG : SP1 : Selective Hearing",
+        wave: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `assets/waveform/samples/atg_sp1_${String(n).padStart(3, "0")}.json`) },
+    ];
+    const N = EDITIONS.length;
+    const TOTAL = Math.max(20, N + 12);   // the tower is 20 storeys; it grows if the open floors need more
+
+    const elev = document.getElementById("elev");
+    const veil = document.getElementById("veil");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const pad = (n) => String(n).padStart(2, "0");
+    const feet = (fl) => fl <= 1 ? "±0'-0\"" : `+${(fl - 1) * 13}'-0"`;
+    document.getElementById("floors").textContent = `${TOTAL} · ${N} open`;
+
+    let drawn = false;
+
+    function build() {
+      const W = elev.clientWidth;
+      const wide = W >= 720;
+      const left = wide ? 96 : 0;
+      const bx0 = left, bx1 = W - (wide ? 8 : 0), bw = bx1 - bx0;
+      const fh = wide ? 132 : 124;          // an open floor in the sky block
+      const sh = wide ? 52 : 40;            // a storey down the shaft
+      const top = 92, ud = 30;              // roof line, depth of the block's underside
+      const shaftN = TOTAL - N;
+      const blockB = top + N * fh + ud;     // underside of the sky block
+      const yG = blockB + shaftN * sh;      // ground
+      const H = yG + 64;
+      const storeyY = (fl) => yG - fl * sh; // top of shaft storey fl (1-based)
+
+      const s = [], tags = [];
+      let d = 0; const step = () => `style="--d:${(d += .006).toFixed(3)}s"`;
+      const tagDelay = () => `--d:${(d * .5 + .5).toFixed(2)}s;`;
+      const pl = (c) => c.includes("dash") ? "" : 'pathLength="1"';
+      const L = (x1, y1, x2, y2, c = "ln") => `<line class="${c}" ${pl(c)} ${step()} x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+      const R = (x, y, w, h, c = "ln", extra = "") => `<rect class="${c}" ${pl(c)} ${step()} x="${x}" y="${y}" width="${w}" height="${h}" ${extra}/>`;
+      const hatch = (x, y, w, h) => `<rect class="fillh" ${step()} x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#hatch)"/>`;
+
+      s.push(`<defs>
+        <pattern id="earth" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="rgb(223 231 234 / .22)"/></pattern>
+        <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="rgb(223 231 234 / .5)"/></pattern>
+      </defs>`);
+
+      // A pylon: walls, two dark stripes running its height, a ladder of storeys, capital and plinth
+      const pylon = (x, w, y0, y1, c = "ln") => {
+        const out = [];
+        out.push(R(x - 10, y0, w + 20, 14, c));                          // capital
+        out.push(R(x, y0 + 14, w, y1 - y0 - 24, c));                     // shaft
+        out.push(R(x - 12, y1 - 10, w + 24, 10, c));                     // plinth
+        [[.24, .12], [.64, .12]].forEach(([a, b]) => {
+          out.push(hatch(x + w * a, y0 + 14, w * b, y1 - y0 - 24));
+          out.push(L(x + w * a, y0 + 14, x + w * a, y1 - 10, "ln2"), L(x + w * (a + b), y0 + 14, x + w * (a + b), y1 - 10, "ln2"));
+        });
+        for (let yy = y1 - sh; yy > y0 + 20; yy -= sh) out.push(L(x + 4, yy, x + w - 4, yy, "lnf"));
+        return out;
+      };
+
+      // Ground, street and footings
+      const gx0 = wide ? 0 : -16, gx1 = wide ? W : W + 16;
+      s.push(`<rect x="${gx0}" y="${yG}" width="${gx1 - gx0}" height="16" fill="url(#earth)"/>`);
+      s.push(L(gx0, yG, gx1, yG));
+
+      // Main pylon carries the sky block; a shorter one carries the lower arm
+      const pw = Math.max(58, bw * .16), px = bx0 + bw * .6;
+      const qw = Math.max(42, bw * .11), qx = bx0 + bw * .17;
+      s.push(...pylon(px, pw, blockB, yG));
+      s.push(R(px + 8, yG + 16, pw - 16, 34, "lnf dash"));
+
+      // Lower arm: two storeys of ribbon windows held out on the short pylon (drawing only)
+      const armTop = storeyY(Math.round(shaftN * .58)), armH = sh * 2 + 18;
+      const ax0 = bx0 + (wide ? bw * .02 : 0), ax1 = bx0 + bw * .5;
+      s.push(...pylon(qx, qw, armTop + armH, yG));
+      s.push(R(qx + 6, yG + 16, qw - 12, 26, "lnf dash"));
+      s.push(R(ax0, armTop, ax1 - ax0, armH));
+      s.push(L(ax0, armTop - 10, ax1, armTop - 10, "ln2"));
+      for (let x = ax0 + 18; x < ax1; x += 18) s.push(L(x, armTop - 10, x, armTop, "lnf"));
+      for (let r = 0; r < 2; r++) {
+        const ry = armTop + 6 + r * sh, rh = sh - 14;
+        s.push(R(ax0 + 6, ry, ax1 - ax0 - 12, rh, "ln2"));
+        for (let x = ax0 + 6 + 30; x < ax1 - 12; x += 30) s.push(L(x, ry, x, ry + rh, "lnf"));
+      }
+      s.push(L(ax0, armTop + armH - 8, ax1, armTop + armH - 8, "ln2"));
+
+      // The sky block: roof rail, open floors (newest on top), deep underside
+      s.push(L(bx0, top - 16, bx1, top - 16, "ln2"), L(bx0, top - 8, bx1, top - 8, "lnf"));
+      for (let x = bx0; x <= bx1; x += 22) s.push(L(x, top - 16, x, top, "lnf"));
+      s.push(R(bx0, top, bw, N * fh + ud));
+      s.push(L(bx0, top + N * fh, bx1, top + N * fh), L(bx0, top + N * fh + 8, bx1, top + N * fh + 8, "ln2"));
+      for (let x = bx0 + 40; x < bx1 - 20; x += 40) s.push(L(x, top + N * fh + 8, x, top + N * fh + ud, "lnf"));
+      const sgw = Math.min(240, bw * .42), sgx = bx1 - sgw - (wide ? 40 : 12);
+      s.push(R(sgx, top - 58, sgw, 30), L(sgx + 16, top - 28, sgx + 16, top - 16, "ln2"), L(sgx + sgw - 16, top - 28, sgx + sgw - 16, top - 16, "ln2"));
+      tags.push(`<div class="sign tag" style="${tagDelay()}left:${sgx}px;top:${top - 58}px;width:${sgw}px;height:30px">Hill House</div>`);
+
+      const lw = wide ? 340 : Math.round(bw * .5);       // label plate at the cantilevered end
+      meters = [];
+      EDITIONS.slice().reverse().forEach((e, i) => {
+        const fl = TOTAL - i, y = top + i * fh, g = [];
+        const ry0 = y + 16, ry1 = y + fh - 22;
+        if (i > 0) g.push(L(bx0, y, bx1, y), L(bx0, y + 5, bx1, y + 5, "lnf"));
+        g.push(L(bx0, ry1 + 10, bx1, ry1 + 10, "lnf"));
+        // picture window into the room (wide screens), then the ribbon of dot-matrix panes
+        const px0 = bx0 + lw, px1 = px0 + 170;
+        if (wide) {
+        g.push(`<rect class="glass" x="${px0}" y="${ry0}" width="${px1 - px0}" height="${ry1 - ry0}"/>`);
+        g.push(R(px0, ry0, px1 - px0, ry1 - ry0), R(px0 + 4, ry0 + 4, px1 - px0 - 8, ry1 - ry0 - 8, "lnf"));
+        const ix0 = px0 + 4, iy0 = ry0 + 4, ix1 = px1 - 4, iy1 = ry1 - 4, k = .5;
+        const vx = (ix0 + ix1) / 2, vy = iy0 + (iy1 - iy0) * .42;
+        const q = (x, y) => [vx + (x - vx) * k, vy + (y - vy) * k];
+        const [a0, b0] = q(ix0, iy0), [a1, b1] = q(ix1, iy1), bW = a1 - a0, bH = b1 - b0;
+        g.push(R(a0, b0, bW, bH, "room lnf", `data-room="${i}"`));
+        g.push(L(ix0, iy0, a0, b0, "room lnf"), L(ix1, iy0, a1, b0, "room lnf"), L(ix0, iy1, a0, b1, "room lnf"), L(ix1, iy1, a1, b1, "room lnf"));
+        g.push(R(a0 + bW * .08, b1 - bH * .5, bW * .12, bH * .5, "room lnf"), R(a1 - bW * .2, b1 - bH * .5, bW * .12, bH * .5, "room lnf"), R(a0 + bW * .3, b1 - bH * .2, bW * .4, bH * .2, "room lnf"));
+        }
+        const p0 = wide ? px1 + 10 : bx0 + lw, panes = wide ? 5 : 3, paneW = (bx1 - 12 - p0) / panes;
+        for (let p = 0; p < panes; p++) {
+          const x = p0 + p * paneW;
+          g.push(`<rect class="glass" x="${x}" y="${ry0}" width="${paneW}" height="${ry1 - ry0}"/>`);
+          g.push(R(x, ry0, paneW, ry1 - ry0, "ln2"));
+        }
+        meters.push({ i, slug: e.slug, x: p0, y: ry0, w: paneW * panes, h: ry1 - ry0, panes, paneW });
+        g.push(R(bx0 + 12, ry0, lw - 24, ry1 - ry0, "lnf"));
+        s.push(`<g class="floor" data-f="${i}">${g.join("")}</g>`);
+
+        const href = `editions/${e.slug}/`;
+        tags.push(`<a class="tag" data-f="${i}" href="${href}" style="${tagDelay()}left:${bx0 + 26}px;top:${ry0 + 10}px;width:${lw - 50}px"><span class="mono lvl">FL ${pad(fl)}${i === 0 ? " · Latest" : ""}</span><span class="t">${e.title}</span><span class="mono a">${e.artist}</span></a>`);
+        tags.push(`<a class="hit" data-f="${i}" href="${href}" tabindex="-1" aria-hidden="true" style="left:${bx0}px;top:${y}px;width:${bw}px;height:${fh}px"></a>`);
+      });
+
+      // Level datums and storey numbers down the shaft
+      if (wide) {
+        const datum = (y, a, b) => {
+          s.push(L(6, y, bx0 - 10, y, "lnf dash"));
+          s.push(`<circle class="ln2" pathLength="1" ${step()} cx="24" cy="${y}" r="7"/><path ${step()} d="M24 ${y} h7 a7 7 0 0 0 -7 -7z M24 ${y} h-7 a7 7 0 0 0 7 7z" fill="var(--line-2)"/>`);
+          s.push(`<text ${step()} x="38" y="${y - 22}">${a}</text><text ${step()} x="38" y="${y - 9}">${b}</text>`);
+        };
+        EDITIONS.forEach((_, i) => datum(top + (i + 1) * fh, `FL ${pad(TOTAL - i)}`, feet(TOTAL - i)));
+        datum(armTop + armH, `FL ${pad(Math.round(shaftN * .58) - 1)}`, feet(Math.round(shaftN * .58) - 1));
+        datum(yG, "FL 01", feet(1));
+      }
+      for (let fl = 1; fl <= shaftN; fl++) {
+        if (!wide && fl % 2) continue;
+        s.push(`<text ${step()} x="${px + pw + 18}" y="${storeyY(fl) + sh / 2 + 4}">${pad(fl)}</text>`);
+      }
+
+      const animate = !drawn && !reduce;
+      elev.classList.toggle("drawing", animate);
+      elev.style.height = H + "px";
+      elev.innerHTML = `<svg class="${animate ? "draw" : ""}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${s.join("")}</svg>${tags.join("")}`;
+      drawn = true;
+      startMeters();
+
+      // light up a floor while it is hovered or focused; clicking walks into its window
+      elev.querySelectorAll("a[data-f]").forEach((a) => {
+        const on = (v) => {
+          elev.querySelector(`.floor[data-f="${a.dataset.f}"]`).classList.toggle("on", v);
+          elev.querySelectorAll(`a.tag[data-f="${a.dataset.f}"]`).forEach((t) => t.classList.toggle("on", v));
+        };
+        a.addEventListener("mouseenter", () => on(true));
+        a.addEventListener("mouseleave", () => on(false));
+        a.addEventListener("focus", () => on(true));
+        a.addEventListener("blur", () => on(false));
+        a.addEventListener("click", (ev) => {
+          if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;
+          ev.preventDefault();
+          on(true);
+          enter(a.dataset.f, a.getAttribute("href"));
+        });
+      });
+    }
+
+    // Leaving for an edition: the drawing swipes off the sheet
+    const art = () => [elev, document.querySelector(".titleblock")];
+    function enter(fi, href) {
+      try { sessionStorage.setItem("hhls-enter", "1"); } catch (e) {}
+      if (reduce) { location.href = href; return; }
+      art().forEach((n) => {
+        n.style.transition = "transform .7s cubic-bezier(.7,0,.3,1), opacity .7s ease";
+        n.style.transform = "translateX(-110vw)";
+        n.style.opacity = "0";
+      });
+      setTimeout(() => veil.classList.add("on"), 500);
+      setTimeout(() => { location.href = href; }, 820);
+    }
+
+    // Coming back from an edition: the drawing swipes back in from the other side
+    function arrive() {
+      let from = null;
+      try { from = sessionStorage.getItem("hhls-leave"); sessionStorage.removeItem("hhls-leave"); } catch (e) {}
+      if (!from || reduce) return;
+      art().forEach((n) => { n.style.transition = "none"; n.style.transform = "translateX(110vw)"; });
+      elev.getBoundingClientRect();
+      requestAnimationFrame(() => art().forEach((n) => {
+        n.style.transition = "transform .9s cubic-bezier(.2,.7,.2,1)";
+        n.style.transform = "";
+      }));
+    }
+
+    /* ---------- dot-matrix sound in the ribbon windows ---------- */
+    let meters = [], canvases = [], loop = null;
+    const waves = {};
+    const loadWave = (e) => {
+      if (waves[e.slug]) return;
+      waves[e.slug] = { peaks: null };
+      Promise.all(e.wave.map((f) => fetch(`editions/${e.slug}/${f}`).then((r) => r.json()).catch(() => null)))
+        .then((list) => {
+          let peaks = [];
+          list.forEach((j) => { if (j?.peaks) peaks = peaks.concat(j.peaks.filter((v, n, a) => v > .01 || (a[n - 1] > .01))); });
+          if (!peaks.length) return;
+          const max = Math.max(...peaks) || 1;
+          waves[e.slug].peaks = peaks.map((v) => v / max);
+          canvases.forEach((cv) => paint(cv, 0));
+        });
+    };
+    EDITIONS.forEach(loadWave);
+
+    function startMeters() {
+      canvases.forEach((c) => c.remove());
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      canvases = meters.map((m) => {
+        const c = document.createElement("canvas");
+        c.className = "meter";
+        c.width = m.w * dpr; c.height = m.h * dpr;
+        Object.assign(c.style, { left: m.x + "px", top: m.y + "px", width: m.w + "px", height: m.h + "px" });
+        elev.append(c);
+        const ctx = c.getContext("2d");
+        ctx.scale(dpr, dpr);
+        return { c, ctx, m };
+      });
+      if (!loop) loop = requestAnimationFrame(tick);
+    }
+
+    const G = 5; // dot pitch
+    function paint({ ctx, m }, t) {
+      ctx.clearRect(0, 0, m.w, m.h);
+      const hot = elev.querySelector(`.floor[data-f="${m.i}"]`)?.classList.contains("on");
+      const w = waves[m.slug]?.peaks;
+      const rows = Math.floor((m.h - 8) / G), mid = (rows - 1) / 2;
+      const speed = hot ? 22 : 9; // columns per second
+      let col = 0;
+      for (let p = 0; p < m.panes; p++) {
+        const x0 = p * m.paneW + 5, cols = Math.floor((m.paneW - 8) / G);
+        for (let cI = 0; cI < cols; cI++, col++) {
+          const k = Math.floor(t / 1000 * speed) + col;
+          const a = w ? w[k % w.length] : .25 + .2 * Math.sin(k * .7) * Math.sin(k * .13);
+          const lit = a * (mid + .5);
+          for (let r = 0; r < rows; r++) {
+            const on = Math.abs(r - mid) <= lit;
+            ctx.fillStyle = on ? (hot ? "rgb(217 171 98)" : "rgb(223 231 234 / .62)") : "rgb(223 231 234 / .07)";
+            ctx.beginPath();
+            ctx.arc(x0 + cI * G + 1.5, 4 + r * G + 1.5, on ? 1.25 : .9, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+    }
+    let last = 0;
+    function tick(t) {
+      loop = requestAnimationFrame(tick);
+      if (t - last < 33) return; // ~30 fps is plenty for a meter
+      last = t;
+      canvases.forEach((cv) => paint(cv, reduce ? 0 : t));
+      if (reduce) { cancelAnimationFrame(loop); loop = null; }
+    }
+
+    function reset() {
+      art().forEach((n) => { n.style.transition = "none"; n.style.transform = ""; n.style.opacity = ""; });
+      veil.classList.remove("on");
+    }
+
+    build();
+    arrive();
+    let w = elev.clientWidth, raf;
+    addEventListener("resize", () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => { if (elev.clientWidth !== w) { w = elev.clientWidth; build(); } });
+    });
+    // the back button can restore this page mid-zoom; put it back
+    addEventListener("pageshow", (e) => { if (e.persisted) reset(); });
+  })();
+  </script>
 </body>
 </html>

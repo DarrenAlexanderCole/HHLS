@@ -15,7 +15,7 @@
     }
   },
   "theme": {
-    "mode": "light",
+    "mode": "blueprint",
     "accent": "#a8874a"
   },
   "cover": {
